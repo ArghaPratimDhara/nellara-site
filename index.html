@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nellara QA — Project Tracker</title>
+  <title>Nellara QA — Project Status Update</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -44,15 +44,12 @@
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Nellara QA – Project Tracker</h1>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200">
-                In progress
-              </span>
-              <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200">
-                Target: 14 Dec 2026
+              <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Nellara QA – Project Status Update</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
+                In progress – business scope pending
               </span>
             </div>
-            <p class="text-xs text-slate-500 truncate">Last updated: 9 Dec 2026 &bull; Reference: Arrikar &rarr; Target: Nellara QA</p>
+            <p class="text-xs text-slate-500 truncate">As of 9 December 2026 &bull; Target delivery: 14 December 2026 &bull; Arrikar &rarr; Nellara QA</p>
           </div>
         </div>
 
@@ -86,7 +83,7 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Delivery Assessment & 3 Open Dependencies -->
+    <!-- Delivery Assessment Banner -->
     <section class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div class="flex items-start gap-3">
@@ -95,11 +92,11 @@
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="text-sm font-semibold text-amber-950">Delivery Assessment: Delivery Not Yet Confirmed</h2>
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-200/80 text-amber-900">5 days to 14 Dec target</span>
+              <h2 class="text-sm font-semibold text-amber-950">Delivery Assessment: Not Yet On Track — Biggest Dependency Is Krishna's Response</h2>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-200/80 text-amber-900">Target: 14 Dec 2026</span>
             </div>
             <p class="text-xs sm:text-sm text-amber-900 mt-1">
-              Foundational setup and product validation are complete, but three important dependencies remain open: <strong>business requirements</strong>, <strong>customer-import exception</strong>, and <strong>backend/integration confirmation</strong>. <em>Priority: Get Krishna's response first, and in parallel obtain Nikhil's backend and scheduler confirmation.</em>
+              The foundation and master-data validation are substantially complete. However, the remaining timeline depends on how quickly business requirements are confirmed and how much adaptation is needed. <strong>Recommendation:</strong> Focus exclusively on closing business requirements now, then convert them into a prioritized implementation checklist against the 14 December target.
             </p>
           </div>
         </div>
@@ -108,70 +105,67 @@
         </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
-        <div class="bg-white/85 border border-amber-200/90 rounded-lg p-3">
-          <p class="text-xs font-semibold text-amber-950">1. Business Requirements (Krishna)</p>
-          <p class="text-xs text-amber-900/90 mt-0.5">Determines the actual incentive scope and prevents unnecessary replication work.</p>
-        </div>
-        <div class="bg-white/85 border border-amber-200/90 rounded-lg p-3">
-          <p class="text-xs font-semibold text-amber-950">2. Customer-Import Exception (Nikhil / SAP)</p>
-          <p class="text-xs text-amber-900/90 mt-0.5">Customer <code class="code-pill bg-amber-100/80 px-1 rounded">200014</code> remains unresolved; awaiting SAP response clarification.</p>
-        </div>
-        <div class="bg-white/85 border border-amber-200/90 rounded-lg p-3">
-          <p class="text-xs font-semibold text-amber-950">3. Backend &amp; Schedulers (Nikhil / Aishwarya)</p>
-          <p class="text-xs text-amber-900/90 mt-0.5">Confirm backend/API readiness and whether Arrikar used schedulers / Nellara needs them.</p>
+      <!-- Important Decisions Strip (Section 3) -->
+      <div class="bg-white/85 border border-amber-200/90 rounded-lg p-3">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-900 mb-2">Important Decisions</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs text-slate-800">
+          <div class="flex items-start gap-1.5"><span class="text-indigo-600 font-bold">&bull;</span><span>Reuse Arrikar as baseline; adapt to Nellara's requirements.</span></div>
+          <div class="flex items-start gap-1.5"><span class="text-indigo-600 font-bold">&bull;</span><span>Do not replicate or modify incentive components blindly.</span></div>
+          <div class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">&bull;</span><span><strong>No schedulers required</strong> (direct API updates confirmed).</span></div>
+          <div class="flex items-start gap-1.5"><span class="text-amber-600 font-bold">&bull;</span><span>Customer <code class="code-pill bg-amber-100/80 px-1 rounded">200014</code> is an independent SAP data issue.</span></div>
+          <div class="flex items-start gap-1.5"><span class="text-rose-600 font-bold">&bull;</span><span>Incentive config &amp; functional validation not yet complete.</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Completed Work & Validation Evidence + Existence vs Readiness -->
+    <!-- Completed Highlights & Readiness Strip -->
     <section class="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
           <i data-lucide="clipboard-check" class="w-4 h-4 text-indigo-600"></i>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-700">Completed Work, Validation Evidence &amp; Readiness</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-700">Completed Milestones &amp; Readiness Snapshot</h3>
         </div>
-        <span class="text-xs text-slate-500">Do not mark pending work complete merely because DB objects exist</span>
+        <span class="text-xs text-slate-500">6 workstreams completed/confirmed &bull; 6 open items remaining</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="rounded-lg bg-emerald-50/70 border border-emerald-200 p-3">
           <div class="flex items-center justify-between gap-2">
-            <p class="text-[11px] font-semibold uppercase tracking-wide text-emerald-800">Tenant Foundation</p>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200/70 text-emerald-900">COMPLETE</span>
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-emerald-800">Tenant &amp; Master Data</p>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200/70 text-emerald-900">VALIDATED</span>
           </div>
-          <p class="text-sm font-bold text-emerald-950 mt-1">52 Groups · 72 Master</p>
-          <p class="text-xs text-emerald-800 mt-0.5">71 generic + existing <code class="code-pill">COMPANY</code>, 14 Admin permissions, hierarchy empty</p>
+          <p class="text-sm font-bold text-emerald-950 mt-1">8 Customers · 39 Products</p>
+          <p class="text-xs text-emerald-800 mt-0.5">14 sales-area records; SAP count &amp; 4 sample UOM/sales-org matched</p>
         </div>
         <div class="rounded-lg bg-emerald-50/70 border border-emerald-200 p-3">
           <div class="flex items-center justify-between gap-2">
-            <p class="text-[11px] font-semibold uppercase tracking-wide text-emerald-800">Product Validation</p>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200/70 text-emerald-900">PASS</span>
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-emerald-800">Integration Approach</p>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200/70 text-emerald-900">CONFIRMED</span>
           </div>
-          <p class="text-sm font-bold text-emerald-950 mt-1">39 / 39 Matched SAP</p>
-          <p class="text-xs text-emerald-800 mt-0.5">SAP FERT: 39, HAWA: 0 · 4 samples verified for UOM &amp; sales-org</p>
+          <p class="text-sm font-bold text-emerald-950 mt-1">Direct API · No Schedulers</p>
+          <p class="text-xs text-emerald-800 mt-0.5">Nikhil confirmed direct API-based updates including incremental changes</p>
         </div>
-        <div class="rounded-lg bg-amber-50/70 border border-amber-200 p-3">
+        <div class="rounded-lg bg-indigo-50/70 border border-indigo-200 p-3">
           <div class="flex items-center justify-between gap-2">
-            <p class="text-[11px] font-semibold uppercase tracking-wide text-amber-800">Customer Validation</p>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-900">PARTIAL PASS</span>
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-indigo-800">DB Object Replication</p>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-200/70 text-indigo-900">EXISTS</span>
           </div>
-          <p class="text-sm font-bold text-amber-950 mt-1">8 Imported · 14 Sales Areas</p>
-          <p class="text-xs text-amber-800 mt-0.5">All 8 have sales-area records · Customer <code class="code-pill">200014</code> unresolved</p>
+          <p class="text-sm font-bold text-indigo-950 mt-1">31 Objects Verified</p>
+          <p class="text-xs text-indigo-800 mt-0.5">13 tables, 5 views, 4 incentive MVs &amp; 9 functions exist in Nellara</p>
         </div>
         <div class="rounded-lg bg-rose-50/70 border border-rose-200 p-3">
           <div class="flex items-center justify-between gap-2">
             <p class="text-[11px] font-semibold uppercase tracking-wide text-rose-800">Incentive Readiness</p>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-200/70 text-rose-900">EXISTS &ne; READY</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-200/70 text-rose-900">SCOPE PENDING</span>
           </div>
-          <p class="text-sm font-bold text-rose-950 mt-1">34 Exist · 0 Config Rows</p>
-          <p class="text-xs text-rose-800 mt-0.5">13T · 5V · 7MV · 9Fn exist; 0/4 MVs populated; scope pending</p>
+          <p class="text-sm font-bold text-rose-950 mt-1">Awaiting Krishna</p>
+          <p class="text-xs text-rose-800 mt-0.5">Mujeeb requested to expedite; config &amp; QA not yet complete</p>
         </div>
       </div>
     </section>
 
     <!-- KPI Summary + Chart Row -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <!-- Left: 4 KPI Cards + Open Blockers -->
+      <!-- Left: 4 KPI Cards + Pending / Open Items (Section 2) -->
       <div class="lg:col-span-7 flex flex-col gap-4">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
@@ -180,62 +174,69 @@
             <p id="kpi-tasks-count" class="text-xs text-slate-500 mt-0.5">0 / 0 tasks</p>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
-            <p class="text-xs font-medium text-slate-500">Workstreams Done</p>
-            <p id="kpi-phases-done" class="text-2xl font-bold text-emerald-600 mt-1">5 / 13</p>
-            <p id="kpi-current-phase" class="text-xs text-slate-500 mt-0.5 truncate">Complete / Validated</p>
+            <p class="text-xs font-medium text-slate-500">Completed Items</p>
+            <p id="kpi-phases-done" class="text-2xl font-bold text-emerald-600 mt-1">6 / 12</p>
+            <p id="kpi-current-phase" class="text-xs text-slate-500 mt-0.5 truncate">Done vs. Open</p>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
-            <p class="text-xs font-medium text-slate-500">Req. Mapped</p>
+            <p class="text-xs font-medium text-slate-500">Req. Classified</p>
             <p id="kpi-reqs-decided" class="text-2xl font-bold text-slate-900 mt-1">0 / 8</p>
-            <p class="text-xs text-slate-500 mt-0.5">Awaiting Krishna</p>
+            <p class="text-xs text-slate-500 mt-0.5">Reuse/Adapt/Build/Excl.</p>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
             <p class="text-xs font-medium text-slate-500">Objects Scoped</p>
-            <p id="kpi-objects-reviewed" class="text-2xl font-bold text-slate-900 mt-1">0 / 34</p>
-            <p class="text-xs text-slate-500 mt-0.5">13T · 5V · 7MV · 9Fn</p>
+            <p id="kpi-objects-reviewed" class="text-2xl font-bold text-slate-900 mt-1">0 / 31</p>
+            <p class="text-xs text-slate-500 mt-0.5">13T · 5V · 4MV · 9Fn</p>
           </div>
         </div>
 
-        <!-- Open Blockers & Dependencies (Section 3) -->
+        <!-- Pending / Open Items (Section 2 — 6 Items) -->
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs flex-1">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Open Blockers &amp; Dependencies</h3>
-            <span class="text-xs text-rose-600 font-medium">5 open items</span>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">2. Pending / Open Items</h3>
+            <span class="text-xs text-rose-600 font-medium">6 open items</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-rose-50/70 border border-rose-200/80">
               <i data-lucide="file-text" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i>
               <div class="min-w-0">
-                <p class="text-xs font-semibold text-slate-900">Incentive business requirements</p>
-                <p class="text-xs text-slate-600"><strong>Krishna / Business Team</strong> &bull; Awaiting confirmation</p>
+                <p class="text-xs font-semibold text-slate-900">Confirm required incentive functionalities</p>
+                <p class="text-xs text-slate-600"><strong>Krishna</strong> &bull; Pending</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-indigo-50/70 border border-indigo-200/80">
+              <i data-lucide="zap" class="w-4 h-4 text-indigo-600 mt-0.5 shrink-0"></i>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-slate-900">Expedite business requirements</p>
+                <p class="text-xs text-slate-600"><strong>Mujeeb</strong> &bull; Requested</p>
               </div>
             </div>
             <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
-              <i data-lucide="clock" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i>
+              <i data-lucide="code-2" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i>
               <div class="min-w-0">
-                <p class="text-xs font-semibold text-slate-900">Scheduler usage &amp; necessity</p>
-                <p class="text-xs text-slate-600"><strong>Nikhil / Aishwarya</strong> &bull; Nikhil checking</p>
+                <p class="text-xs font-semibold text-slate-900">Confirm backend implementation readiness</p>
+                <p class="text-xs text-slate-600"><strong>Nikhil</strong> &bull; To confirm</p>
               </div>
             </div>
             <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
               <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i>
               <div class="min-w-0">
-                <p class="text-xs font-semibold text-slate-900">Customer 200014 SAP response</p>
-                <p class="text-xs text-slate-600"><strong>Nikhil / SAP</strong> &bull; Awaiting clarification</p>
+                <p class="text-xs font-semibold text-slate-900">Customer 200014 import exception</p>
+                <p class="text-xs text-slate-600"><strong>Nikhil / SAP</strong> &bull; Pending clarification</p>
               </div>
             </div>
-            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-indigo-50/70 border border-indigo-200/80">
-              <i data-lucide="code-2" class="w-4 h-4 text-indigo-600 mt-0.5 shrink-0"></i>
+            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <i data-lucide="database" class="w-4 h-4 text-slate-600 mt-0.5 shrink-0"></i>
               <div class="min-w-0">
-                <p class="text-xs font-semibold text-slate-900">Backend/API readiness</p>
-                <p class="text-xs text-slate-600"><strong>Nikhil</strong> &bull; Confirmation needed</p>
+                <p class="text-xs font-semibold text-slate-900">Review required incentive DB dependencies</p>
+                <p class="text-xs text-slate-600"><strong>You</strong> &bull; Awaiting scope</p>
               </div>
             </div>
-            <div class="sm:col-span-2 flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
               <i data-lucide="flask-conical" class="w-4 h-4 text-slate-600 mt-0.5 shrink-0"></i>
               <div class="min-w-0">
-                <p class="text-xs font-semibold text-slate-900">Functional testing</p>
-                <p class="text-xs text-slate-600"><strong>Project team</strong> &bull; Scope and implementation pending</p>
+                <p class="text-xs font-semibold text-slate-900">End-to-end functional testing</p>
+                <p class="text-xs text-slate-600"><strong>Team</strong> &bull; Pending</p>
               </div>
             </div>
           </div>
@@ -247,11 +248,11 @@
         <div class="flex items-center justify-between mb-2">
           <div>
             <h3 class="text-sm font-semibold text-slate-900">Phase Completion</h3>
-            <p class="text-xs text-slate-500">P1 complete · P2 product pass · P3 discovery · P4–P6 pending</p>
+            <p class="text-xs text-slate-500">Foundation &amp; integration confirmed · Incentive scope pending</p>
           </div>
           <span id="chart-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Live</span>
         </div>
-        <div class="relative h-60 w-full mt-1">
+        <div class="relative h-64 w-full mt-1">
           <canvas id="phaseProgressChart"></canvas>
         </div>
       </div>
@@ -271,7 +272,7 @@
           </button>
           <button type="button" role="tab" aria-selected="false" data-tab="inventory" class="tab-btn flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 transition cursor-pointer">
             <i data-lucide="database" class="w-4 h-4"></i>
-            <span>Arrikar &amp; Nellara Inventory (34)</span>
+            <span>Nellara &amp; Arrikar Inventory (31)</span>
           </button>
           <button type="button" role="tab" aria-selected="false" data-tab="sequence" class="tab-btn flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 transition cursor-pointer">
             <i data-lucide="milestone" class="w-4 h-4"></i>
@@ -280,24 +281,24 @@
         </nav>
       </div>
 
-      <!-- TAB 1: Workstream Status + 6-Phase Execution Tracker -->
+      <!-- TAB 1: Completed Workstreams + Pending Items + 6-Phase Execution Tracker -->
       <div id="panel-roadmap" class="p-5 space-y-6 fade-in">
-        <!-- Section 1: 13-Workstream Status Table -->
+        <!-- Section 1: Completed Workstreams Table -->
         <div class="space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-semibold text-slate-900">1. Workstream Status (13 Workstreams)</h2>
-              <p class="text-xs text-slate-500">Live status snapshot as of 9 December 2026 &bull; Target delivery: 14 December 2026</p>
+              <h2 class="text-base font-semibold text-slate-900">1. Completed &amp; Confirmed Workstreams (6)</h2>
+              <p class="text-xs text-slate-500">As of 9 December 2026 &bull; Direct API integration confirmed; no schedulers required.</p>
             </div>
-            <span id="workstream-summary-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto">5 Complete / Validated</span>
+            <span id="workstream-summary-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto">6 / 6 Completed or Confirmed</span>
           </div>
           <div class="overflow-x-auto border border-slate-200 rounded-xl">
             <table class="min-w-full divide-y divide-slate-200 text-left">
               <thead class="bg-slate-50">
                 <tr>
                   <th class="px-4 py-2.5 text-xs font-semibold text-slate-600 uppercase tracking-wider">Workstream</th>
-                  <th class="px-4 py-2.5 text-xs font-semibold text-slate-600 uppercase tracking-wider">Current Status</th>
-                  <th class="px-4 py-2.5 text-xs font-semibold text-slate-600 uppercase tracking-wider">Next Action</th>
+                  <th class="px-4 py-2.5 text-xs font-semibold text-slate-600 uppercase tracking-wider">Status</th>
+                  <th class="px-4 py-2.5 text-xs font-semibold text-slate-600 uppercase tracking-wider">Details</th>
                 </tr>
               </thead>
               <tbody id="workstreams-table-body" class="divide-y divide-slate-200 bg-white text-xs sm:text-sm"></tbody>
@@ -310,7 +311,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="text-base font-semibold text-slate-900">Phase-by-Phase Execution Checklist</h2>
-              <p class="text-xs text-slate-500">Detailed checklist aligned with 9 December 2026 validation evidence.</p>
+              <p class="text-xs text-slate-500">Track granular progress across all six phases toward the 14 December 2026 delivery target.</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5" id="phase-filter-bar">
               <button type="button" data-filter="all" class="phase-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white cursor-pointer">All (6)</button>
@@ -329,7 +330,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-semibold text-slate-900">Requirements-to-Database Decision Matrix</h2>
-            <p class="text-xs text-slate-500">Once Krishna confirms Nellara's business requirements, classify each area to drive safe replication.</p>
+            <p class="text-xs text-slate-500">Once Krishna confirms business requirements, classify each item as <strong>Reuse</strong>, <strong>Adapt</strong>, <strong>Build</strong>, or <strong>Exclude</strong>.</p>
           </div>
           <button id="btn-add-req" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 transition cursor-pointer self-start sm:self-auto">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -338,7 +339,7 @@
         </div>
 
         <!-- Classification Legend Pills -->
-        <div id="classification-summary" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+        <div id="classification-summary" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
 
         <!-- Mapping Table -->
         <div class="overflow-x-auto border border-slate-200 rounded-xl">
@@ -346,8 +347,8 @@
             <thead class="bg-slate-50">
               <tr>
                 <th class="px-4 py-3 text-xs font-semibold text-slate-600 uppercase tracking-wider">Requirement</th>
-                <th class="px-4 py-3 text-xs font-semibold text-slate-600 uppercase tracking-wider">Arrikar Implementation</th>
-                <th class="px-4 py-3 text-xs font-semibold text-slate-600 uppercase tracking-wider">Nellara Decision</th>
+                <th class="px-4 py-3 text-xs font-semibold text-slate-600 uppercase tracking-wider">Arrikar Baseline</th>
+                <th class="px-4 py-3 text-xs font-semibold text-slate-600 uppercase tracking-wider">Nellara Classification</th>
                 <th class="px-4 py-3 text-xs font-semibold text-slate-600 uppercase tracking-wider">Notes / Owner</th>
               </tr>
             </thead>
@@ -357,36 +358,35 @@
 
         <!-- Classification Definitions -->
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">Object Classification Guide</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-            <div><span class="font-semibold text-emerald-700">1. Required:</span> Must be replicated for Nellara.</div>
-            <div><span class="font-semibold text-sky-700">2. Reusable:</span> Generic configuration that can be safely reused.</div>
-            <div><span class="font-semibold text-violet-700">3. Customer-specific:</span> Must be configured using Nellara's business data.</div>
-            <div><span class="font-semibold text-slate-600">4. Not required:</span> Explicitly excluded by Nellara's requirements.</div>
-            <div><span class="font-semibold text-rose-700">5. Backend dependency:</span> Requires a code/API change or confirmation from Nikhil / Aishwarya's team.</div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">Requirement Classification Guide (Action #2)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div><span class="font-semibold text-emerald-700">1. Reuse:</span> Reuse Arrikar baseline as-is with Nellara tenant IDs.</div>
+            <div><span class="font-semibold text-sky-700">2. Adapt:</span> Modify configuration, rules, or logic to fit Nellara's needs.</div>
+            <div><span class="font-semibold text-violet-700">3. Build:</span> New Nellara-specific DB or backend work with Nikhil.</div>
+            <div><span class="font-semibold text-slate-600">4. Exclude:</span> Not needed by Nellara; do not replicate or enable.</div>
           </div>
         </div>
       </div>
 
-      <!-- TAB 3: Arrikar & Nellara Reference Inventory -->
+      <!-- TAB 3: Nellara & Arrikar Reference Inventory -->
       <div id="panel-inventory" class="p-5 space-y-5 hidden fade-in">
         <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 flex items-start gap-3">
           <i data-lucide="info" class="w-4 h-4 text-indigo-600 mt-0.5 shrink-0"></i>
           <div class="text-xs text-indigo-900 space-y-1">
-            <p><strong>Discovery Inventory (34 Objects):</strong> 13 tables, 5 views, 7 materialized views, and 9 functions identified in Arrikar and confirmed to exist in Nellara.</p>
-            <p class="text-indigo-800"><strong>Existence &ne; Readiness:</strong> Do not mark pending work complete merely because database objects exist—all 4 reporting MVs are unpopulated and core config tables have 0 Nellara tenant records.</p>
+            <p><strong>DB Object Replication (31 Objects):</strong> 13 tables, 5 views, 4 incentive MVs, and 9 functions exist in Nellara.</p>
+            <p class="text-indigo-800"><strong>Important:</strong> Incentive configuration and functional validation are not yet complete—review required DB dependencies only after Krishna confirms scope.</p>
           </div>
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="relative flex-1 max-w-sm">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="inventory-search" type="text" placeholder="Filter 34 objects by name, readiness, or purpose..." class="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+            <input id="inventory-search" type="text" placeholder="Filter 31 objects by name, readiness, or purpose..." class="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" data-inv-filter="all" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white cursor-pointer">All (34)</button>
+            <button type="button" data-inv-filter="all" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white cursor-pointer">All (31)</button>
             <button type="button" data-inv-filter="core" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Tables (13)</button>
-            <button type="button" data-inv-filter="mv" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">MVs (7)</button>
+            <button type="button" data-inv-filter="mv" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Incentive MVs (4)</button>
             <button type="button" data-inv-filter="view" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Views (5)</button>
             <button type="button" data-inv-filter="fn" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Functions (9)</button>
           </div>
@@ -395,16 +395,16 @@
         <div id="inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
 
-      <!-- TAB 4: Immediate Action Plan, 10-Step Order & Golden Rules -->
+      <!-- TAB 4: Immediate Next Actions, 10-Step Order & Golden Rules -->
       <div id="panel-sequence" class="p-5 space-y-6 hidden fade-in">
-        <!-- Immediate Action Plan (Section 4 — 6 Priorities) -->
+        <!-- Immediate Next Actions (Section 4 — 5 Priorities) -->
         <div class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-semibold text-slate-900">Immediate Action Plan (Target: 14 December 2026)</h2>
-              <p class="text-xs text-slate-600">Get Krishna's response first; in parallel obtain Nikhil's backend and scheduler confirmation.</p>
+              <h2 class="text-base font-semibold text-slate-900">4. Immediate Next Actions (Target: 14 December 2026)</h2>
+              <p class="text-xs text-slate-600">Focus exclusively on closing business requirements first, then execute in order.</p>
             </div>
-            <span id="priority-progress-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 self-start sm:self-auto">0 / 6 done</span>
+            <span id="priority-progress-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 self-start sm:self-auto">0 / 5 done</span>
           </div>
           <div id="priority-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
         </div>
@@ -414,8 +414,8 @@
           <div class="lg:col-span-7 space-y-3">
             <div class="flex items-center justify-between">
               <div>
-                <h2 class="text-base font-semibold text-slate-900">Exact 10-Step Execution Order (Post-Requirements)</h2>
-                <p class="text-xs text-slate-500">Track the technical replication sequence once Krishna's confirmation is received.</p>
+                <h2 class="text-base font-semibold text-slate-900">Technical Replication Sequence (Post-Scope)</h2>
+                <p class="text-xs text-slate-500">Step-by-step execution checklist once Krishna confirms requirements.</p>
               </div>
               <span id="sequence-progress-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10</span>
             </div>
@@ -427,11 +427,11 @@
             <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 space-y-2">
               <div class="flex items-center gap-2 text-rose-800">
                 <i data-lucide="alert-octagon" class="w-5 h-5 shrink-0"></i>
-                <h3 class="text-sm font-bold">One Important Rule</h3>
+                <h3 class="text-sm font-bold">Core Replication Guardrail</h3>
               </div>
-              <p class="text-sm font-semibold text-rose-950">Do not blindly copy Arrikar's entire incentive database—and never equate object existence with completion.</p>
+              <p class="text-sm font-semibold text-rose-950">Reuse Arrikar as the baseline; adapt it to Nellara's business requirements—never replicate blindly.</p>
               <p class="text-xs text-rose-800 leading-relaxed">
-                Preserve Arrikar as the reference environment and avoid modifying its configuration during replication. Every object must pass the 6-point check below before execution.
+                Preserve Arrikar as the unmodified reference environment. Verify every object against the 6-point check below before configuring or enabling it in Nellara QA.
               </p>
             </div>
 
@@ -477,8 +477,8 @@
   <!-- Footer -->
   <footer class="border-t border-slate-200 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>Nellara QA – Project Tracker &bull; Last updated: 9 Dec 2026 &bull; Target: 14 Dec 2026</span>
-      <span id="last-updated-label">Baseline: 9 Dec 2026</span>
+      <span>Nellara QA – Project Status Update &bull; As of 9 Dec 2026 &bull; Target: 14 Dec 2026</span>
+      <span id="last-updated-label">As of 9 Dec 2026</span>
     </div>
   </footer>
 
@@ -497,18 +497,17 @@
           <input id="new-req-name" type="text" required placeholder="e.g., Off-invoice promotion rebate" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div>
-          <label for="new-req-arrikar" class="block text-xs font-medium text-slate-700 mb-1">Arrikar Implementation</label>
+          <label for="new-req-arrikar" class="block text-xs font-medium text-slate-700 mb-1">Arrikar Baseline</label>
           <input id="new-req-arrikar" type="text" required placeholder="e.g., Promo tables, functions, views" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div>
-          <label for="new-req-decision" class="block text-xs font-medium text-slate-700 mb-1">Nellara Decision</label>
+          <label for="new-req-decision" class="block text-xs font-medium text-slate-700 mb-1">Nellara Classification</label>
           <select id="new-req-decision" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <option value="Pending">Pending</option>
-            <option value="Required">Required</option>
-            <option value="Reusable">Reusable</option>
-            <option value="Customer-specific">Customer-specific</option>
-            <option value="Not required">Not required</option>
-            <option value="Backend dependency">Backend dependency</option>
+            <option value="Reuse">Reuse</option>
+            <option value="Adapt">Adapt</option>
+            <option value="Build">Build</option>
+            <option value="Exclude">Exclude</option>
           </select>
         </div>
         <div>
@@ -541,11 +540,11 @@
       <div class="space-y-2.5 text-xs">
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
           <p class="font-semibold text-slate-900">1. Localhost / Office LAN (Zero credits, zero cloud limits)</p>
-          <p class="text-slate-600 mt-0.5">Place <code class="code-pill">index.html</code> in its own <code class="code-pill">dashboard/</code> folder (away from SQL dumps) and run <code class="code-pill">python -m http.server 8000</code>, or click <strong>Go Live</strong> in VS Code.</p>
+          <p class="text-slate-600 mt-0.5">Save as <code class="code-pill">dashboard/index.html</code> (separate from SQL dumps) and run <code class="code-pill">python -m http.server 8000</code>, or click <strong>Go Live</strong> in VS Code.</p>
         </div>
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
           <p class="font-semibold text-slate-900">2. Cloudflare Pages (Unlimited free static + private email access)</p>
-          <p class="text-slate-600 mt-0.5">Free static hosting without build credit limits; pair with Cloudflare Zero Trust to restrict access to team emails.</p>
+          <p class="text-slate-600 mt-0.5">Free static hosting without credit limits; pair with Cloudflare Zero Trust to restrict access to team emails.</p>
         </div>
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
           <p class="font-semibold text-slate-900">3. GitHub Pages / Vercel</p>
@@ -565,24 +564,17 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'nellara_incentive_roadmap_v3_20261209';
+    const STORAGE_KEY = 'nellara_incentive_roadmap_v4_20261209_pm';
 
     const DEFAULT_STATE = {
-      lastUpdated: 'Last updated: 9 Dec 2026',
+      lastUpdated: 'As of 9 Dec 2026',
       workstreams: [
-        { id: 'ws-1', name: 'Tenant foundation', status: 'Complete', nextAction: 'No action' },
-        { id: 'ws-2', name: 'Data groups and master data', status: 'Complete', nextAction: 'No action' },
-        { id: 'ws-3', name: 'Permissions and Admin role mapping', status: 'Complete', nextAction: 'No action' },
-        { id: 'ws-4', name: 'Customer bulk import', status: 'Exception open', nextAction: 'Resolve customer 200014' },
-        { id: 'ws-5', name: 'Product bulk import', status: 'Validated', nextAction: 'No action' },
-        { id: 'ws-6', name: 'Product UOM / sales-org validation', status: 'Validated', nextAction: 'Four samples match SAP' },
-        { id: 'ws-7', name: 'Incremental synchronization', status: 'On hold', nextAction: 'Nikhil checking with Aishwarya' },
-        { id: 'ws-8', name: 'Incentive database objects', status: 'Existence verified', nextAction: 'Review after scope confirmation' },
-        { id: 'ws-9', name: 'Incentive business requirements', status: 'Awaiting response', nextAction: 'Krishna confirmation' },
-        { id: 'ws-10', name: 'Incentive tenant configuration', status: 'Pending', nextAction: 'Depends on requirements' },
-        { id: 'ws-11', name: 'Backend/API integration', status: 'Confirmation pending', nextAction: 'Nikhil update' },
-        { id: 'ws-12', name: 'Functional testing', status: 'Pending', nextAction: 'Plan after implementation' },
-        { id: 'ws-13', name: 'Final validation and sign-off', status: 'Pending', nextAction: 'Before delivery' }
+        { id: 'ws-1', name: 'Tenant foundation', status: 'Completed', nextAction: 'Tenant, data groups, master data, permissions and Admin role configured.' },
+        { id: 'ws-2', name: 'Customer import', status: 'Validated', nextAction: '8 customers imported with 14 sales-area records.' },
+        { id: 'ws-3', name: 'Product import', status: 'Validated', nextAction: '39 products imported; SAP count matches.' },
+        { id: 'ws-4', name: 'Product validation', status: 'Completed', nextAction: 'UOM and sales-org data validated for 4 sample products.' },
+        { id: 'ws-5', name: 'DB object replication', status: 'Completed', nextAction: '13 tables, 5 views, 4 incentive MVs and 9 functions exist in Nellara.' },
+        { id: 'ws-6', name: 'Customer/product integration approach', status: 'Confirmed', nextAction: 'Nikhil confirmed direct API-based updates, including incremental changes. No schedulers required.' }
       ],
       phases: [
         {
@@ -590,8 +582,8 @@
           number: 1,
           title: 'Tenant foundation',
           status: 'Completed',
-          summary: 'Complete — Nellara tenant created and verified',
-          owner: 'Confirmed by Mujeeb',
+          summary: 'Tenant, data groups, master data, permissions and Admin role configured',
+          owner: 'Completed',
           tasks: [
             { id: 'p1-1', text: 'Nellara tenant created and verified.', done: true },
             { id: 'p1-2', text: '52 data groups configured.', done: true },
@@ -603,91 +595,84 @@
         {
           id: 'phase-2',
           number: 2,
-          title: 'Customer and product master data',
-          status: 'Validation Pending',
-          summary: 'Product validation PASS · Customer validation PARTIAL PASS',
-          owner: 'Open: Nikhil (Customer 200014 & Schedulers)',
+          title: 'Customer, product & integration setup',
+          status: 'Completed',
+          summary: 'Customer/product validated & direct API integration confirmed (no schedulers)',
+          owner: 'Customer 200014 tracked as independent SAP issue',
           tasks: [
-            { id: 'p2-1', text: 'Product validation PASS: SAP FERT 39, HAWA 0; Nellara products 39.', done: true },
-            { id: 'p2-2', text: 'Four sample products checked against SAP; UOM and sales-organization details matched.', done: true },
-            { id: 'p2-3', text: '8 customers imported with 14 sales-area records (all 8 customers have sales-area records).', done: true },
-            { id: 'p2-4', text: 'No duplicate codes or orphan child records; customer_contact empty as expected.', done: true },
-            { id: 'p2-5', text: 'Resolve Customer 200014 exception (Nikhil / SAP awaiting clarification).', done: false },
-            { id: 'p2-6', text: 'Confirm incremental synchronization / scheduler usage (On hold — Nikhil checking with Aishwarya).', done: false }
+            { id: 'p2-1', text: 'Customer import validated: 8 customers imported with 14 sales-area records.', done: true },
+            { id: 'p2-2', text: 'Product import validated: 39 products imported; SAP count matches.', done: true },
+            { id: 'p2-3', text: 'Product validation completed: UOM and sales-org data validated for 4 sample products.', done: true },
+            { id: 'p2-4', text: 'Integration approach confirmed: Nikhil confirmed direct API-based updates including incremental changes; no schedulers required.', done: true },
+            { id: 'p2-5', text: 'Track Customer 200014 import exception (Nikhil / SAP — independent SAP data issue).', done: false }
           ]
         },
         {
           id: 'phase-3',
           number: 3,
-          title: 'Incentive requirements and Arrikar analysis',
+          title: 'Incentive requirements & Arrikar baseline',
           status: 'Partially Completed',
-          summary: 'Existence verified (34 objects); business requirements awaiting Krishna',
-          owner: 'Critical gate: Krishna / Business Team',
+          summary: 'DB object existence verified (31 objects); awaiting Krishna business scope',
+          owner: 'Krishna (Pending) · Mujeeb (Requested to expedite)',
           tasks: [
-            { id: 'p3-1', text: 'Identified 13 incentive-related tables, 5 views and 7 materialized views in Arrikar.', done: true },
-            { id: 'p3-2', text: 'Identified 9 incentive-related functions and extracted columns / FK relationships.', done: true },
-            { id: 'p3-3', text: 'Identified dependencies for the four incentive reporting MVs.', done: true },
-            { id: 'p3-4', text: 'Confirmed corresponding tables, views, MVs and functions already exist in Nellara.', done: true },
-            { id: 'p3-5', text: 'Confirmed all four Nellara incentive MVs are unpopulated and 7 core config tables have 0 tenant rows.', done: true },
-            { id: 'p3-6', text: 'Preliminary tenant-isolation concerns flagged in some MV definitions.', done: true },
-            { id: 'p3-7', text: 'Obtain Krishna\'s business requirements confirmation.', done: false },
-            { id: 'p3-8', text: 'Finalize incentive object dependency list and complete tenant-isolation review.', done: false }
+            { id: 'p3-1', text: 'Verified 13 tables, 5 views, 4 incentive MVs and 9 functions exist in Nellara.', done: true },
+            { id: 'p3-2', text: 'Extracted columns, FK relationships and dependencies for Arrikar baseline.', done: true },
+            { id: 'p3-3', text: 'Requested Mujeeb to expedite business requirements.', done: true },
+            { id: 'p3-4', text: 'Obtain Krishna\'s confirmation of required incentive functionalities.', done: false },
+            { id: 'p3-5', text: 'Classify each requirement as Reuse, Adapt, Build, or Exclude.', done: false },
+            { id: 'p3-6', text: 'Review required incentive DB dependencies once scope is confirmed.', done: false }
           ]
         },
         {
           id: 'phase-4',
           number: 4,
-          title: 'Incentive database replication',
+          title: 'Incentive database configuration & adaptation',
           status: 'Not Started',
-          summary: 'Pending — depends on Krishna\'s requirements confirmation',
-          owner: 'Next: Mapping, dependency list & tenant-safe scripts',
+          summary: 'Reuse Arrikar baseline and adapt to confirmed Nellara requirements',
+          owner: 'You / Nikhil',
           tasks: [
-            { id: 'p4-1', text: 'Approve required incentive tables and configuration scope.', done: false },
-            { id: 'p4-2', text: 'Complete requirements-to-object mapping and schema comparison.', done: false },
-            { id: 'p4-3', text: 'Prepare tenant-safe, repeatable replication scripts.', done: false },
-            { id: 'p4-4', text: 'Copy approved incentive configuration with Nellara tenant IDs (0 copied so far).', done: false },
-            { id: 'p4-5', text: 'Execute scripts and refresh materialized views.', done: false }
+            { id: 'p4-1', text: 'Map required tables, MVs, views, functions and backend APIs.', done: false },
+            { id: 'p4-2', text: 'Prepare tenant-safe SQL scripts for Reuse / Adapt items.', done: false },
+            { id: 'p4-3', text: 'Apply approved Nellara tenant configuration (avoid blind copying).', done: false },
+            { id: 'p4-4', text: 'Refresh and validate materialized views and tenant isolation.', done: false }
           ]
         },
         {
           id: 'phase-5',
           number: 5,
-          title: 'Backend and application configuration',
+          title: 'Backend and application readiness',
           status: 'Pending',
-          summary: 'Confirmation pending — Nikhil update & scheduler check with Aishwarya',
-          owner: 'Nikhil / Aishwarya\'s team',
+          summary: 'Nikhil to confirm backend implementation readiness',
+          owner: 'Nikhil',
           tasks: [
-            { id: 'p5-1', text: 'Confirm backend/API implementation readiness (Nikhil update).', done: false },
-            { id: 'p5-2', text: 'Confirm whether Arrikar used schedulers and whether Nellara needs them.', done: false },
-            { id: 'p5-3', text: 'Validate API tenant filtering, functions and role/permission enforcement.', done: false },
-            { id: 'p5-4', text: 'Validate incentive creation, calculation and approval workflows.', done: false }
+            { id: 'p5-1', text: 'Confirm backend implementation readiness with Nikhil.', done: false },
+            { id: 'p5-2', text: 'Complete required DB and backend changes with Nikhil.', done: false },
+            { id: 'p5-3', text: 'Verify API tenant filtering, roles and permission enforcement.', done: false }
           ]
         },
         {
           id: 'phase-6',
           number: 6,
-          title: 'Testing and final sign-off',
+          title: 'End-to-end QA and business sign-off',
           status: 'Not Started',
-          summary: 'Pending — plan after implementation; target 14 December 2026',
-          owner: 'Project team & Stakeholders',
+          summary: 'Target delivery: 14 December 2026 (depends on scope confirmation)',
+          owner: 'Team & Business Stakeholders',
           tasks: [
-            { id: 'p6-1', text: 'Execute functional testing and capture test evidence.', done: false },
-            { id: 'p6-2', text: 'Complete Arrikar-versus-Nellara result comparison.', done: false },
-            { id: 'p6-3', text: 'Validate reporting and materialized view outputs.', done: false },
-            { id: 'p6-4', text: 'Obtain final tenant-isolation sign-off.', done: false },
-            { id: 'p6-5', text: 'Complete final validation and stakeholder sign-off before delivery.', done: false }
+            { id: 'p6-1', text: 'Execute end-to-end functional testing across confirmed incentive scenarios.', done: false },
+            { id: 'p6-2', text: 'Compare Arrikar vs. Nellara results and verify reporting outputs.', done: false },
+            { id: 'p6-3', text: 'Obtain final business sign-off.', done: false }
           ]
         }
       ],
       requirements: [
-        { id: 'req-1', name: 'Sales-based incentive', arrikar: 'Tables, functions, MV, views', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
-        { id: 'req-2', name: 'Order-based incentive', arrikar: 'Tables, functions, MV, views', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
-        { id: 'req-3', name: 'Delivery-based incentive', arrikar: 'Tables, functions, MV, views', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
-        { id: 'req-4', name: 'Target-based incentive', arrikar: 'Tables, functions, MV, views', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
-        { id: 'req-5', name: 'Free goods', arrikar: 'Related tables and logic', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
-        { id: 'req-6', name: 'Approval workflow', arrikar: 'Approval tables and functions', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
-        { id: 'req-7', name: 'Credit-note generation', arrikar: 'Related tables and functions', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
-        { id: 'req-8', name: 'Reporting', arrikar: 'MVs and views', decision: 'Pending', notes: 'Awaiting Krishna confirmation' }
+        { id: 'req-1', name: 'Sales-based incentive', arrikar: 'Tables, functions, MV, views', decision: 'Pending', notes: 'Awaiting Krishna' },
+        { id: 'req-2', name: 'Order-based incentive', arrikar: 'Tables, functions, MV, views', decision: 'Pending', notes: 'Awaiting Krishna' },
+        { id: 'req-3', name: 'Delivery-based incentive', arrikar: 'Tables, functions, MV, views', decision: 'Pending', notes: 'Awaiting Krishna' },
+        { id: 'req-4', name: 'Target-based incentive', arrikar: 'Tables, functions, MV, views', decision: 'Pending', notes: 'Awaiting Krishna' },
+        { id: 'req-5', name: 'Free goods', arrikar: 'Related tables and logic', decision: 'Pending', notes: 'Awaiting Krishna' },
+        { id: 'req-6', name: 'Approval workflow', arrikar: 'Approval tables and functions', decision: 'Pending', notes: 'Awaiting Krishna' },
+        { id: 'req-7', name: 'Credit-note generation', arrikar: 'Related tables and functions', decision: 'Pending', notes: 'Awaiting Krishna' },
+        { id: 'req-8', name: 'Reporting', arrikar: '4 Incentive MVs and 5 views', decision: 'Pending', notes: 'Awaiting Krishna' }
       ],
       inventory: [
         // 13 Incentive-related tables
@@ -698,49 +683,45 @@
         { id: 'inv-t5', name: 'incentive_role', type: 'core', typeLabel: 'Table (Core Config)', purpose: 'Role-related configuration', nellaraExists: true, readiness: '0 Nellara rows', readinessTone: 'rose', classification: 'Pending' },
         { id: 'inv-t6', name: 'incentive_freegoods', type: 'core', typeLabel: 'Table (Core Config)', purpose: 'Free-goods configuration', nellaraExists: true, readiness: '0 Nellara rows', readinessTone: 'rose', classification: 'Pending' },
         { id: 'inv-t7', name: 'incentive_approval', type: 'core', typeLabel: 'Table (Core Config)', purpose: 'Approval configuration', nellaraExists: true, readiness: '0 Nellara rows', readinessTone: 'rose', classification: 'Pending' },
-        { id: 'inv-t8', name: 'incentive_base_period', type: 'core', typeLabel: 'Table', purpose: 'Base-period configuration', nellaraExists: true, readiness: 'Not configured', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-t9', name: 'incentive_credit_note_gen', type: 'core', typeLabel: 'Table', purpose: 'Credit-note generation', nellaraExists: true, readiness: 'Not configured', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-t10', name: 'Discovered incentive table #10', type: 'core', typeLabel: 'Table (Discovered)', purpose: 'Additional incentive-related table verified in Arrikar & Nellara', nellaraExists: true, readiness: 'Scope pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-t11', name: 'Discovered incentive table #11', type: 'core', typeLabel: 'Table (Discovered)', purpose: 'Additional incentive-related table verified in Arrikar & Nellara', nellaraExists: true, readiness: 'Scope pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-t12', name: 'Discovered incentive table #12', type: 'core', typeLabel: 'Table (Discovered)', purpose: 'Additional incentive-related table verified in Arrikar & Nellara', nellaraExists: true, readiness: 'Scope pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-t13', name: 'Discovered incentive table #13', type: 'core', typeLabel: 'Table (Discovered)', purpose: 'Additional incentive-related table verified in Arrikar & Nellara', nellaraExists: true, readiness: 'Scope pending', readinessTone: 'amber', classification: 'Pending' },
-        // 7 Materialized Views
-        { id: 'inv-mv1', name: 'mv_report_sales_based', type: 'mv', typeLabel: 'Materialized View', purpose: 'Sales-based incentive reporting (dependencies mapped)', nellaraExists: true, readiness: 'Unpopulated · Isolation check', readinessTone: 'rose', classification: 'Pending' },
-        { id: 'inv-mv2', name: 'mv_report_order_based', type: 'mv', typeLabel: 'Materialized View', purpose: 'Order-based incentive reporting (dependencies mapped)', nellaraExists: true, readiness: 'Unpopulated · Isolation check', readinessTone: 'rose', classification: 'Pending' },
-        { id: 'inv-mv3', name: 'mv_report_deliver_based', type: 'mv', typeLabel: 'Materialized View', purpose: 'Delivery-based incentive reporting (dependencies mapped)', nellaraExists: true, readiness: 'Unpopulated · Isolation check', readinessTone: 'rose', classification: 'Pending' },
-        { id: 'inv-mv4', name: 'mv_report_target_based', type: 'mv', typeLabel: 'Materialized View', purpose: 'Target-based incentive reporting (dependencies mapped)', nellaraExists: true, readiness: 'Unpopulated · Isolation check', readinessTone: 'rose', classification: 'Pending' },
-        { id: 'inv-mv5', name: 'Discovered incentive MV #5', type: 'mv', typeLabel: 'Materialized View', purpose: 'Additional incentive-related MV identified in discovery', nellaraExists: true, readiness: 'Isolation review pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-mv6', name: 'Discovered incentive MV #6', type: 'mv', typeLabel: 'Materialized View', purpose: 'Additional incentive-related MV identified in discovery', nellaraExists: true, readiness: 'Isolation review pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-mv7', name: 'Discovered incentive MV #7', type: 'mv', typeLabel: 'Materialized View', purpose: 'Additional incentive-related MV identified in discovery', nellaraExists: true, readiness: 'Isolation review pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-t8', name: 'incentive_base_period', type: 'core', typeLabel: 'Table', purpose: 'Base-period configuration', nellaraExists: true, readiness: 'Awaiting scope', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-t9', name: 'incentive_credit_note_gen', type: 'core', typeLabel: 'Table', purpose: 'Credit-note generation', nellaraExists: true, readiness: 'Awaiting scope', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-t10', name: 'Incentive table #10', type: 'core', typeLabel: 'Table', purpose: 'Verified incentive-related table in Nellara', nellaraExists: true, readiness: 'Awaiting scope', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-t11', name: 'Incentive table #11', type: 'core', typeLabel: 'Table', purpose: 'Verified incentive-related table in Nellara', nellaraExists: true, readiness: 'Awaiting scope', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-t12', name: 'Incentive table #12', type: 'core', typeLabel: 'Table', purpose: 'Verified incentive-related table in Nellara', nellaraExists: true, readiness: 'Awaiting scope', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-t13', name: 'Incentive table #13', type: 'core', typeLabel: 'Table', purpose: 'Verified incentive-related table in Nellara', nellaraExists: true, readiness: 'Awaiting scope', readinessTone: 'amber', classification: 'Pending' },
+        // 4 Incentive Materialized Views
+        { id: 'inv-mv1', name: 'mv_report_sales_based', type: 'mv', typeLabel: 'Incentive MV', purpose: 'Sales-based incentive reporting', nellaraExists: true, readiness: 'Unpopulated · Isolation check', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-mv2', name: 'mv_report_order_based', type: 'mv', typeLabel: 'Incentive MV', purpose: 'Order-based incentive reporting', nellaraExists: true, readiness: 'Unpopulated · Isolation check', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-mv3', name: 'mv_report_deliver_based', type: 'mv', typeLabel: 'Incentive MV', purpose: 'Delivery-based incentive reporting', nellaraExists: true, readiness: 'Unpopulated · Isolation check', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-mv4', name: 'mv_report_target_based', type: 'mv', typeLabel: 'Incentive MV', purpose: 'Target-based incentive reporting', nellaraExists: true, readiness: 'Unpopulated · Isolation check', readinessTone: 'rose', classification: 'Pending' },
         // 5 Views
-        { id: 'inv-v1', name: 'vw_incentive_report_* (Sales)', type: 'view', typeLabel: 'View', purpose: 'Incentive report view over sales-based MV', nellaraExists: true, readiness: 'Validation pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-v2', name: 'vw_incentive_report_* (Order)', type: 'view', typeLabel: 'View', purpose: 'Incentive report view over order-based MV', nellaraExists: true, readiness: 'Validation pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-v3', name: 'vw_incentive_report_* (Delivery)', type: 'view', typeLabel: 'View', purpose: 'Incentive report view over delivery-based MV', nellaraExists: true, readiness: 'Validation pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-v4', name: 'vw_incentive_report_* (Target)', type: 'view', typeLabel: 'View', purpose: 'Incentive report view over target-based MV', nellaraExists: true, readiness: 'Validation pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-v5', name: 'Supporting transaction-detail view', type: 'view', typeLabel: 'View', purpose: 'Supporting transaction-detail view verified in Arrikar & Nellara', nellaraExists: true, readiness: 'Validation pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-v1', name: 'vw_incentive_report_* (Sales)', type: 'view', typeLabel: 'View', purpose: 'Incentive report view over sales-based MV', nellaraExists: true, readiness: 'Awaiting scope', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-v2', name: 'vw_incentive_report_* (Order)', type: 'view', typeLabel: 'View', purpose: 'Incentive report view over order-based MV', nellaraExists: true, readiness: 'Awaiting scope', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-v3', name: 'vw_incentive_report_* (Delivery)', type: 'view', typeLabel: 'View', purpose: 'Incentive report view over delivery-based MV', nellaraExists: true, readiness: 'Awaiting scope', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-v4', name: 'vw_incentive_report_* (Target)', type: 'view', typeLabel: 'View', purpose: 'Incentive report view over target-based MV', nellaraExists: true, readiness: 'Awaiting scope', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-v5', name: 'Supporting transaction-detail view', type: 'view', typeLabel: 'View', purpose: 'Supporting transaction-detail view in Nellara', nellaraExists: true, readiness: 'Awaiting scope', readinessTone: 'amber', classification: 'Pending' },
         // 9 Incentive-related Functions
-        { id: 'inv-fn1', name: 'Incentive function #1', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-fn2', name: 'Incentive function #2', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-fn3', name: 'Incentive function #3', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-fn4', name: 'Incentive function #4', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-fn5', name: 'Incentive function #5', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-fn6', name: 'Incentive function #6', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-fn7', name: 'Incentive function #7', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-fn8', name: 'Incentive function #8', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
-        { id: 'inv-fn9', name: 'Incentive function #9', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' }
+        { id: 'inv-fn1', name: 'Incentive function #1', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic in Nellara', nellaraExists: true, readiness: 'Dependency review pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn2', name: 'Incentive function #2', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic in Nellara', nellaraExists: true, readiness: 'Dependency review pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn3', name: 'Incentive function #3', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic in Nellara', nellaraExists: true, readiness: 'Dependency review pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn4', name: 'Incentive function #4', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic in Nellara', nellaraExists: true, readiness: 'Dependency review pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn5', name: 'Incentive function #5', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic in Nellara', nellaraExists: true, readiness: 'Dependency review pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn6', name: 'Incentive function #6', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic in Nellara', nellaraExists: true, readiness: 'Dependency review pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn7', name: 'Incentive function #7', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic in Nellara', nellaraExists: true, readiness: 'Dependency review pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn8', name: 'Incentive function #8', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic in Nellara', nellaraExists: true, readiness: 'Dependency review pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn9', name: 'Incentive function #9', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic in Nellara', nellaraExists: true, readiness: 'Dependency review pending', readinessTone: 'amber', classification: 'Pending' }
       ],
       priorities: [
-        { rank: 1, action: 'Obtain Krishna\'s business requirements confirmation', owner: 'User / Krishna', done: false },
-        { rank: 2, action: 'Confirm whether Arrikar used schedulers and whether Nellara needs them', owner: 'Nikhil / Aishwarya', done: false },
-        { rank: 3, action: 'Obtain SAP clarification for customer 200014', owner: 'Nikhil', done: false },
-        { rank: 4, action: 'Confirm backend/API implementation readiness', owner: 'Nikhil', done: false },
-        { rank: 5, action: 'Finalize incentive object dependency list', owner: 'User', done: false },
-        { rank: 6, action: 'Execute functional testing and capture evidence', owner: 'Project team', done: false }
+        { rank: 1, action: 'Get Krishna\'s business requirements.', owner: 'Krishna / Mujeeb', done: false },
+        { rank: 2, action: 'Classify each requirement as Reuse, Adapt, Build or Exclude.', owner: 'You', done: false },
+        { rank: 3, action: 'Map required tables, MVs, views, functions and backend APIs.', owner: 'You', done: false },
+        { rank: 4, action: 'Complete the required DB and backend changes with Nikhil.', owner: 'You / Nikhil', done: false },
+        { rank: 5, action: 'Execute end-to-end QA and obtain business sign-off.', owner: 'Team / Business', done: false }
       ],
       sequence: [
         { step: 1, title: 'Requirements analysis', desc: 'Understand exactly which incentive scenarios Nellara needs.', done: false },
         { step: 2, title: 'Arrikar inventory', desc: 'Extract tables, columns, constraints, indexes, functions, views and MVs.', done: true },
-        { step: 3, title: 'Schema comparison', desc: 'Identify missing objects or differences between Arrikar and Nellara.', done: false },
+        { step: 3, title: 'Schema comparison', desc: 'Identify missing objects or differences between Arrikar and Nellara.', done: true },
         { step: 4, title: 'Dependency mapping', desc: 'Identify which tables and functions depend on other objects.', done: false },
         { step: 5, title: 'Configuration preparation', desc: 'Identify required master data, roles and permissions.', done: false },
         { step: 6, title: 'Replication scripts', desc: 'Prepare tenant-safe, repeatable SQL scripts.', done: false },
@@ -751,9 +732,9 @@
       ]
     };
 
-    const WORKSTREAM_STATUSES = ['Complete', 'Validated', 'Existence verified', 'Exception open', 'On hold', 'Awaiting response', 'Confirmation pending', 'Pending'];
+    const WORKSTREAM_STATUSES = ['Completed', 'Validated', 'Confirmed', 'In Progress', 'Pending'];
     const STATUS_OPTIONS = ['Completed', 'Validation Pending', 'Partially Completed', 'In Progress', 'Pending', 'Not Started'];
-    const CLASSIFICATIONS = ['Pending', 'Required', 'Reusable', 'Customer-specific', 'Not required', 'Backend dependency'];
+    const CLASSIFICATIONS = ['Pending', 'Reuse', 'Adapt', 'Build', 'Exclude'];
 
     let state = loadState();
     let activeTab = 'roadmap';
@@ -809,19 +790,13 @@
     function getStatusBadgeClasses(status) {
       switch (status) {
         case 'Completed':
-        case 'Complete':
         case 'Validated':
+        case 'Confirmed':
           return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-        case 'Existence verified':
         case 'Partially Completed':
           return 'bg-indigo-50 text-indigo-700 border-indigo-200';
         case 'Validation Pending':
-        case 'On hold':
-        case 'Confirmation pending':
           return 'bg-amber-50 text-amber-800 border-amber-200';
-        case 'Exception open':
-        case 'Awaiting response':
-          return 'bg-rose-50 text-rose-700 border-rose-200';
         case 'In Progress':
           return 'bg-sky-50 text-sky-700 border-sky-200';
         case 'Pending':
@@ -833,11 +808,10 @@
 
     function getClassBadgeClasses(cls) {
       switch (cls) {
-        case 'Required': return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-        case 'Reusable': return 'bg-sky-50 text-sky-700 border-sky-200';
-        case 'Customer-specific': return 'bg-violet-50 text-violet-700 border-violet-200';
-        case 'Not required': return 'bg-slate-100 text-slate-600 border-slate-300';
-        case 'Backend dependency': return 'bg-rose-50 text-rose-700 border-rose-200';
+        case 'Reuse': return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        case 'Adapt': return 'bg-sky-50 text-sky-700 border-sky-200';
+        case 'Build': return 'bg-violet-50 text-violet-700 border-violet-200';
+        case 'Exclude': return 'bg-slate-100 text-slate-600 border-slate-300';
         default: return 'bg-amber-50 text-amber-800 border-amber-200';
       }
     }
@@ -852,7 +826,7 @@
 
     function formatTaskText(text) {
       const escaped = escapeHtml(text);
-      return escaped.replace(/\b(data_group|master_data_hierarchy|master_data|role_permission|customer_contact|is_active|COMPANY|200014)\b/g, '<code class="code-pill bg-slate-100 text-slate-800 px-1 py-0.5 rounded">$1</code>');
+      return escaped.replace(/\b(data_group|master_data_hierarchy|master_data|role_permission|COMPANY|200014)\b/g, '<code class="code-pill bg-slate-100 text-slate-800 px-1 py-0.5 rounded">$1</code>');
     }
 
     function renderKPIsAndChart() {
@@ -872,23 +846,23 @@
         phasePcts.push(pct);
         if (pct === 100) phaseColors.push('#10b981');
         else if (p.status === 'Partially Completed') phaseColors.push('#4f46e5');
-        else if (pct > 0) phaseColors.push('#f59e0b');
+        else if (pct > 0) phaseColors.push('#10b981');
         else phaseColors.push('#cbd5e1');
       });
 
       const overallPct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
-      const wsDone = state.workstreams.filter(w => w.status === 'Complete' || w.status === 'Validated').length;
+      const wsDone = state.workstreams.filter(w => ['Completed', 'Validated', 'Confirmed'].includes(w.status)).length;
       const reqsDecided = state.requirements.filter(r => r.decision !== 'Pending').length;
       const objsReviewed = state.inventory.filter(i => i.classification !== 'Pending').length;
 
       document.getElementById('kpi-overall-pct').textContent = overallPct + '%';
       document.getElementById('kpi-tasks-count').textContent = `${doneTasks} / ${totalTasks} tasks`;
-      document.getElementById('kpi-phases-done').textContent = `${wsDone} / ${state.workstreams.length}`;
-      document.getElementById('kpi-current-phase').textContent = 'Complete / Validated';
+      document.getElementById('kpi-phases-done').textContent = `${wsDone} / ${wsDone + 6}`;
+      document.getElementById('kpi-current-phase').textContent = `${wsDone} done · 6 open`;
       document.getElementById('kpi-reqs-decided').textContent = `${reqsDecided} / ${state.requirements.length}`;
       document.getElementById('kpi-objects-reviewed').textContent = `${objsReviewed} / ${state.inventory.length}`;
       document.getElementById('chart-badge').textContent = `${overallPct}% overall`;
-      document.getElementById('workstream-summary-pill').textContent = `${wsDone} / ${state.workstreams.length} Complete or Validated`;
+      document.getElementById('workstream-summary-pill').textContent = `${wsDone} / ${state.workstreams.length} Completed or Confirmed`;
       document.getElementById('last-updated-label').textContent = state.lastUpdated;
 
       const ctx = document.getElementById('phaseProgressChart').getContext('2d');
@@ -985,7 +959,7 @@
       container.innerHTML = filtered.map(p => {
         const doneCount = p.tasks.filter(t => t.done).length;
         const pct = p.tasks.length > 0 ? Math.round((doneCount / p.tasks.length) * 100) : 0;
-        const barColor = pct === 100 ? 'bg-emerald-500' : p.status === 'Partially Completed' ? 'bg-indigo-500' : pct > 0 ? 'bg-amber-500' : 'bg-slate-300';
+        const barColor = pct === 100 ? 'bg-emerald-500' : p.status === 'Partially Completed' ? 'bg-indigo-500' : pct > 0 ? 'bg-emerald-500' : 'bg-slate-300';
         const statusOpts = STATUS_OPTIONS.map(opt => `<option value="${opt}" ${p.status === opt ? 'selected' : ''}>${opt}</option>`).join('');
 
         return `
@@ -1104,7 +1078,7 @@
               </div>
             </div>
             <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-              <span class="text-[11px] text-slate-400">Scope Decision</span>
+              <span class="text-[11px] text-slate-400">Classification</span>
               <select data-inv-class="${item.id}" ${isLocked ? 'disabled' : ''} aria-label="Classification for ${escapeHtml(item.name)}" class="text-xs font-medium px-2 py-1 rounded-lg border ${isLocked ? 'opacity-80 cursor-not-allowed' : 'cursor-pointer'} focus:outline-none focus:ring-2 focus:ring-indigo-500 ${getClassBadgeClasses(item.classification)}">
                 ${opts}
               </select>
@@ -1370,14 +1344,17 @@
 
     // Copy Status Summary
     document.getElementById('btn-copy-summary').addEventListener('click', () => {
-      const wsDone = state.workstreams.filter(w => w.status === 'Complete' || w.status === 'Validated').length;
       const lines = [
-        `Nellara QA – Project Tracker (Last updated: 9 Dec 2026 | Target: 14 Dec 2026)`,
-        `Delivery Assessment: Not yet confirmed | Workstreams Complete/Validated: ${wsDone}/${state.workstreams.length}`,
+        `Nellara QA – Project Status Update (As of 9 Dec 2026 | Target: 14 Dec 2026)`,
+        `Status: In progress – business scope pending`,
         '',
-        ...state.workstreams.map(w => `- ${w.name}: ${w.status} (${w.nextAction})`),
+        'Completed / Confirmed:',
+        ...state.workstreams.map(w => `- ${w.name}: ${w.status} — ${w.nextAction}`),
         '',
-        'Top Priorities: 1) Krishna business requirements confirmation, 2) Nikhil/Aishwarya scheduler check, 3) Customer 200014 SAP response, 4) Backend/API readiness.'
+        'Immediate Next Actions:',
+        ...state.priorities.map(p => `${p.rank}. ${p.action} (${p.owner})`),
+        '',
+        'Assessment: Foundation & master-data validation substantially complete; direct API integration confirmed (no schedulers). Biggest dependency is Krishna\'s business requirements response.'
       ];
       const text = lines.join('\n');
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1409,7 +1386,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'nellara-qa-project-tracker-2026-12-09.json';
+      a.download = 'nellara-qa-status-2026-12-09.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1448,7 +1425,7 @@
       state = cloneDefault();
       saveState();
       renderAll();
-      showToast('Reset to 9 Dec 2026 baseline');
+      showToast('Reset to 9 Dec 2026 status');
     });
 
     // Initial render
