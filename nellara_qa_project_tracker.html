@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nellara QA — Project Tracker</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+    }
+    .tab-btn[aria-selected="true"] {
+      color: #4f46e5;
+      border-bottom-color: #4f46e5;
+      background-color: #eef2ff;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="git-branch" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Nellara QA – Project Tracker</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200">
+                In progress
+              </span>
+              <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200">
+                Target: 14 Dec 2026
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 truncate">Last updated: 9 Dec 2026 &bull; Reference: Arrikar &rarr; Target: Nellara QA</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-toggle-lock" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition cursor-pointer" title="Toggle read-only stakeholder view">
+            <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
+            <span id="lock-label" class="hidden md:inline">Edit Mode</span>
+          </button>
+          <button id="btn-copy-summary" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition cursor-pointer">
+            <i data-lucide="clipboard-copy" class="w-3.5 h-3.5"></i>
+            <span class="hidden lg:inline">Copy Status</span>
+          </button>
+          <button id="btn-export-json" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Export</span>
+          </button>
+          <label for="input-import-json" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Import</span>
+          </label>
+          <input id="input-import-json" type="file" accept=".json" class="hidden" />
+          <button id="btn-open-host-modal" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition cursor-pointer">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+            <span>Host Live</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Delivery Assessment & 3 Open Dependencies -->
+    <section class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div class="mt-0.5 text-amber-600 shrink-0">
+            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-sm font-semibold text-amber-950">Delivery Assessment: Delivery Not Yet Confirmed</h2>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-200/80 text-amber-900">5 days to 14 Dec target</span>
+            </div>
+            <p class="text-xs sm:text-sm text-amber-900 mt-1">
+              Foundational setup and product validation are complete, but three important dependencies remain open: <strong>business requirements</strong>, <strong>customer-import exception</strong>, and <strong>backend/integration confirmation</strong>. <em>Priority: Get Krishna's response first, and in parallel obtain Nikhil's backend and scheduler confirmation.</em>
+            </p>
+          </div>
+        </div>
+        <button id="btn-reset-state" type="button" class="self-start shrink-0 text-xs font-medium text-amber-800 hover:text-amber-950 underline underline-offset-2 cursor-pointer">
+          Reset baseline
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
+        <div class="bg-white/85 border border-amber-200/90 rounded-lg p-3">
+          <p class="text-xs font-semibold text-amber-950">1. Business Requirements (Krishna)</p>
+          <p class="text-xs text-amber-900/90 mt-0.5">Determines the actual incentive scope and prevents unnecessary replication work.</p>
+        </div>
+        <div class="bg-white/85 border border-amber-200/90 rounded-lg p-3">
+          <p class="text-xs font-semibold text-amber-950">2. Customer-Import Exception (Nikhil / SAP)</p>
+          <p class="text-xs text-amber-900/90 mt-0.5">Customer <code class="code-pill bg-amber-100/80 px-1 rounded">200014</code> remains unresolved; awaiting SAP response clarification.</p>
+        </div>
+        <div class="bg-white/85 border border-amber-200/90 rounded-lg p-3">
+          <p class="text-xs font-semibold text-amber-950">3. Backend &amp; Schedulers (Nikhil / Aishwarya)</p>
+          <p class="text-xs text-amber-900/90 mt-0.5">Confirm backend/API readiness and whether Arrikar used schedulers / Nellara needs them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Completed Work & Validation Evidence + Existence vs Readiness -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="clipboard-check" class="w-4 h-4 text-indigo-600"></i>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-700">Completed Work, Validation Evidence &amp; Readiness</h3>
+        </div>
+        <span class="text-xs text-slate-500">Do not mark pending work complete merely because DB objects exist</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-lg bg-emerald-50/70 border border-emerald-200 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-emerald-800">Tenant Foundation</p>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200/70 text-emerald-900">COMPLETE</span>
+          </div>
+          <p class="text-sm font-bold text-emerald-950 mt-1">52 Groups · 72 Master</p>
+          <p class="text-xs text-emerald-800 mt-0.5">71 generic + existing <code class="code-pill">COMPANY</code>, 14 Admin permissions, hierarchy empty</p>
+        </div>
+        <div class="rounded-lg bg-emerald-50/70 border border-emerald-200 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-emerald-800">Product Validation</p>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200/70 text-emerald-900">PASS</span>
+          </div>
+          <p class="text-sm font-bold text-emerald-950 mt-1">39 / 39 Matched SAP</p>
+          <p class="text-xs text-emerald-800 mt-0.5">SAP FERT: 39, HAWA: 0 · 4 samples verified for UOM &amp; sales-org</p>
+        </div>
+        <div class="rounded-lg bg-amber-50/70 border border-amber-200 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-amber-800">Customer Validation</p>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-900">PARTIAL PASS</span>
+          </div>
+          <p class="text-sm font-bold text-amber-950 mt-1">8 Imported · 14 Sales Areas</p>
+          <p class="text-xs text-amber-800 mt-0.5">All 8 have sales-area records · Customer <code class="code-pill">200014</code> unresolved</p>
+        </div>
+        <div class="rounded-lg bg-rose-50/70 border border-rose-200 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-rose-800">Incentive Readiness</p>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-200/70 text-rose-900">EXISTS &ne; READY</span>
+          </div>
+          <p class="text-sm font-bold text-rose-950 mt-1">34 Exist · 0 Config Rows</p>
+          <p class="text-xs text-rose-800 mt-0.5">13T · 5V · 7MV · 9Fn exist; 0/4 MVs populated; scope pending</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Summary + Chart Row -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left: 4 KPI Cards + Open Blockers -->
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+            <p class="text-xs font-medium text-slate-500">Overall Progress</p>
+            <p id="kpi-overall-pct" class="text-2xl font-bold text-indigo-600 mt-1">0%</p>
+            <p id="kpi-tasks-count" class="text-xs text-slate-500 mt-0.5">0 / 0 tasks</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+            <p class="text-xs font-medium text-slate-500">Workstreams Done</p>
+            <p id="kpi-phases-done" class="text-2xl font-bold text-emerald-600 mt-1">5 / 13</p>
+            <p id="kpi-current-phase" class="text-xs text-slate-500 mt-0.5 truncate">Complete / Validated</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+            <p class="text-xs font-medium text-slate-500">Req. Mapped</p>
+            <p id="kpi-reqs-decided" class="text-2xl font-bold text-slate-900 mt-1">0 / 8</p>
+            <p class="text-xs text-slate-500 mt-0.5">Awaiting Krishna</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+            <p class="text-xs font-medium text-slate-500">Objects Scoped</p>
+            <p id="kpi-objects-reviewed" class="text-2xl font-bold text-slate-900 mt-1">0 / 34</p>
+            <p class="text-xs text-slate-500 mt-0.5">13T · 5V · 7MV · 9Fn</p>
+          </div>
+        </div>
+
+        <!-- Open Blockers & Dependencies (Section 3) -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs flex-1">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Open Blockers &amp; Dependencies</h3>
+            <span class="text-xs text-rose-600 font-medium">5 open items</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-rose-50/70 border border-rose-200/80">
+              <i data-lucide="file-text" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-slate-900">Incentive business requirements</p>
+                <p class="text-xs text-slate-600"><strong>Krishna / Business Team</strong> &bull; Awaiting confirmation</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
+              <i data-lucide="clock" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-slate-900">Scheduler usage &amp; necessity</p>
+                <p class="text-xs text-slate-600"><strong>Nikhil / Aishwarya</strong> &bull; Nikhil checking</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-slate-900">Customer 200014 SAP response</p>
+                <p class="text-xs text-slate-600"><strong>Nikhil / SAP</strong> &bull; Awaiting clarification</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-indigo-50/70 border border-indigo-200/80">
+              <i data-lucide="code-2" class="w-4 h-4 text-indigo-600 mt-0.5 shrink-0"></i>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-slate-900">Backend/API readiness</p>
+                <p class="text-xs text-slate-600"><strong>Nikhil</strong> &bull; Confirmation needed</p>
+              </div>
+            </div>
+            <div class="sm:col-span-2 flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <i data-lucide="flask-conical" class="w-4 h-4 text-slate-600 mt-0.5 shrink-0"></i>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-slate-900">Functional testing</p>
+                <p class="text-xs text-slate-600"><strong>Project team</strong> &bull; Scope and implementation pending</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Phase Progress Chart -->
+      <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-4 shadow-xs flex flex-col">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900">Phase Completion</h3>
+            <p class="text-xs text-slate-500">P1 complete · P2 product pass · P3 discovery · P4–P6 pending</p>
+          </div>
+          <span id="chart-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Live</span>
+        </div>
+        <div class="relative h-60 w-full mt-1">
+          <canvas id="phaseProgressChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary View Tabs -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="border-b border-slate-200 overflow-x-auto">
+        <nav class="flex min-w-max" role="tablist" aria-label="Roadmap views">
+          <button type="button" role="tab" aria-selected="true" data-tab="roadmap" class="tab-btn flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 transition cursor-pointer">
+            <i data-lucide="list-checks" class="w-4 h-4"></i>
+            <span>Workstreams &amp; Phases</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="mapping" class="tab-btn flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 transition cursor-pointer">
+            <i data-lucide="table-2" class="w-4 h-4"></i>
+            <span>Requirements Mapping</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="inventory" class="tab-btn flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 transition cursor-pointer">
+            <i data-lucide="database" class="w-4 h-4"></i>
+            <span>Arrikar &amp; Nellara Inventory (34)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="sequence" class="tab-btn flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 transition cursor-pointer">
+            <i data-lucide="milestone" class="w-4 h-4"></i>
+            <span>Action Plan, Order &amp; Rules</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- TAB 1: Workstream Status + 6-Phase Execution Tracker -->
+      <div id="panel-roadmap" class="p-5 space-y-6 fade-in">
+        <!-- Section 1: 13-Workstream Status Table -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">1. Workstream Status (13 Workstreams)</h2>
+              <p class="text-xs text-slate-500">Live status snapshot as of 9 December 2026 &bull; Target delivery: 14 December 2026</p>
+            </div>
+            <span id="workstream-summary-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto">5 Complete / Validated</span>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="min-w-full divide-y divide-slate-200 text-left">
+              <thead class="bg-slate-50">
+                <tr>
+                  <th class="px-4 py-2.5 text-xs font-semibold text-slate-600 uppercase tracking-wider">Workstream</th>
+                  <th class="px-4 py-2.5 text-xs font-semibold text-slate-600 uppercase tracking-wider">Current Status</th>
+                  <th class="px-4 py-2.5 text-xs font-semibold text-slate-600 uppercase tracking-wider">Next Action</th>
+                </tr>
+              </thead>
+              <tbody id="workstreams-table-body" class="divide-y divide-slate-200 bg-white text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6-Phase Detailed Checklist -->
+        <div class="space-y-4 pt-2 border-t border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">Phase-by-Phase Execution Checklist</h2>
+              <p class="text-xs text-slate-500">Detailed checklist aligned with 9 December 2026 validation evidence.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5" id="phase-filter-bar">
+              <button type="button" data-filter="all" class="phase-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white cursor-pointer">All (6)</button>
+              <button type="button" data-filter="Completed" class="phase-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Completed</button>
+              <button type="button" data-filter="Active" class="phase-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Active / Partial</button>
+              <button type="button" data-filter="Upcoming" class="phase-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Not Started / Pending</button>
+            </div>
+          </div>
+
+          <div id="phases-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Requirements-to-Database Mapping -->
+      <div id="panel-mapping" class="p-5 space-y-5 hidden fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Requirements-to-Database Decision Matrix</h2>
+            <p class="text-xs text-slate-500">Once Krishna confirms Nellara's business requirements, classify each area to drive safe replication.</p>
+          </div>
+          <button id="btn-add-req" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 transition cursor-pointer self-start sm:self-auto">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Add Requirement</span>
+          </button>
+        </div>
+
+        <!-- Classification Legend Pills -->
+        <div id="classification-summary" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+
+        <!-- Mapping Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="min-w-full divide-y divide-slate-200 text-left">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="px-4 py-3 text-xs font-semibold text-slate-600 uppercase tracking-wider">Requirement</th>
+                <th class="px-4 py-3 text-xs font-semibold text-slate-600 uppercase tracking-wider">Arrikar Implementation</th>
+                <th class="px-4 py-3 text-xs font-semibold text-slate-600 uppercase tracking-wider">Nellara Decision</th>
+                <th class="px-4 py-3 text-xs font-semibold text-slate-600 uppercase tracking-wider">Notes / Owner</th>
+              </tr>
+            </thead>
+            <tbody id="mapping-table-body" class="divide-y divide-slate-200 bg-white text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- Classification Definitions -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">Object Classification Guide</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <div><span class="font-semibold text-emerald-700">1. Required:</span> Must be replicated for Nellara.</div>
+            <div><span class="font-semibold text-sky-700">2. Reusable:</span> Generic configuration that can be safely reused.</div>
+            <div><span class="font-semibold text-violet-700">3. Customer-specific:</span> Must be configured using Nellara's business data.</div>
+            <div><span class="font-semibold text-slate-600">4. Not required:</span> Explicitly excluded by Nellara's requirements.</div>
+            <div><span class="font-semibold text-rose-700">5. Backend dependency:</span> Requires a code/API change or confirmation from Nikhil / Aishwarya's team.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Arrikar & Nellara Reference Inventory -->
+      <div id="panel-inventory" class="p-5 space-y-5 hidden fade-in">
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 flex items-start gap-3">
+          <i data-lucide="info" class="w-4 h-4 text-indigo-600 mt-0.5 shrink-0"></i>
+          <div class="text-xs text-indigo-900 space-y-1">
+            <p><strong>Discovery Inventory (34 Objects):</strong> 13 tables, 5 views, 7 materialized views, and 9 functions identified in Arrikar and confirmed to exist in Nellara.</p>
+            <p class="text-indigo-800"><strong>Existence &ne; Readiness:</strong> Do not mark pending work complete merely because database objects exist—all 4 reporting MVs are unpopulated and core config tables have 0 Nellara tenant records.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-sm">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="inventory-search" type="text" placeholder="Filter 34 objects by name, readiness, or purpose..." class="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-inv-filter="all" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white cursor-pointer">All (34)</button>
+            <button type="button" data-inv-filter="core" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Tables (13)</button>
+            <button type="button" data-inv-filter="mv" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">MVs (7)</button>
+            <button type="button" data-inv-filter="view" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Views (5)</button>
+            <button type="button" data-inv-filter="fn" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Functions (9)</button>
+          </div>
+        </div>
+
+        <div id="inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- TAB 4: Immediate Action Plan, 10-Step Order & Golden Rules -->
+      <div id="panel-sequence" class="p-5 space-y-6 hidden fade-in">
+        <!-- Immediate Action Plan (Section 4 — 6 Priorities) -->
+        <div class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">Immediate Action Plan (Target: 14 December 2026)</h2>
+              <p class="text-xs text-slate-600">Get Krishna's response first; in parallel obtain Nikhil's backend and scheduler confirmation.</p>
+            </div>
+            <span id="priority-progress-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 self-start sm:self-auto">0 / 6 done</span>
+          </div>
+          <div id="priority-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: 10-Step Execution Order -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base font-semibold text-slate-900">Exact 10-Step Execution Order (Post-Requirements)</h2>
+                <p class="text-xs text-slate-500">Track the technical replication sequence once Krishna's confirmation is received.</p>
+              </div>
+              <span id="sequence-progress-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0 / 10</span>
+            </div>
+            <div id="sequence-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Right: The Golden Rule & 6-Point Evaluation Gate -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 space-y-2">
+              <div class="flex items-center gap-2 text-rose-800">
+                <i data-lucide="alert-octagon" class="w-5 h-5 shrink-0"></i>
+                <h3 class="text-sm font-bold">One Important Rule</h3>
+              </div>
+              <p class="text-sm font-semibold text-rose-950">Do not blindly copy Arrikar's entire incentive database—and never equate object existence with completion.</p>
+              <p class="text-xs text-rose-800 leading-relaxed">
+                Preserve Arrikar as the reference environment and avoid modifying its configuration during replication. Every object must pass the 6-point check below before execution.
+              </p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold text-slate-900">Per-Object Gate Checklist</h3>
+                <span class="text-xs text-slate-400">6 checks</span>
+              </div>
+              <p class="text-xs text-slate-500">Verify all six questions for every Arrikar table, view, MV, or function before replication:</p>
+              <ul class="space-y-2 text-xs text-slate-700">
+                <li class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-50">
+                  <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-semibold flex items-center justify-center shrink-0">1</span>
+                  <span>Is it <strong>generic</strong> or <strong>customer-specific</strong>?</span>
+                </li>
+                <li class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-50">
+                  <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-semibold flex items-center justify-center shrink-0">2</span>
+                  <span>Does it contain <strong>Arrikar tenant IDs</strong>?</span>
+                </li>
+                <li class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-50">
+                  <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-semibold flex items-center justify-center shrink-0">3</span>
+                  <span>Does it contain <strong>Arrikar business data</strong>?</span>
+                </li>
+                <li class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-50">
+                  <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-semibold flex items-center justify-center shrink-0">4</span>
+                  <span>Does it <strong>depend on a function or another table</strong>?</span>
+                </li>
+                <li class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-50">
+                  <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-semibold flex items-center justify-center shrink-0">5</span>
+                  <span>Does it require <strong>backend code changes</strong>?</span>
+                </li>
+                <li class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-50">
+                  <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-semibold flex items-center justify-center shrink-0">6</span>
+                  <span>Is it <strong>actually required by Nellara</strong>?</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Nellara QA – Project Tracker &bull; Last updated: 9 Dec 2026 &bull; Target: 14 Dec 2026</span>
+      <span id="last-updated-label">Baseline: 9 Dec 2026</span>
+    </div>
+  </footer>
+
+  <!-- Modal: Add Requirement -->
+  <div id="modal-add-req" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-slate-900">Add Nellara Requirement</h3>
+        <button id="btn-close-req-modal" type="button" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-add-req" class="space-y-3">
+        <div>
+          <label for="new-req-name" class="block text-xs font-medium text-slate-700 mb-1">Requirement Name</label>
+          <input id="new-req-name" type="text" required placeholder="e.g., Off-invoice promotion rebate" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="new-req-arrikar" class="block text-xs font-medium text-slate-700 mb-1">Arrikar Implementation</label>
+          <input id="new-req-arrikar" type="text" required placeholder="e.g., Promo tables, functions, views" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="new-req-decision" class="block text-xs font-medium text-slate-700 mb-1">Nellara Decision</label>
+          <select id="new-req-decision" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="Pending">Pending</option>
+            <option value="Required">Required</option>
+            <option value="Reusable">Reusable</option>
+            <option value="Customer-specific">Customer-specific</option>
+            <option value="Not required">Not required</option>
+            <option value="Backend dependency">Backend dependency</option>
+          </select>
+        </div>
+        <div>
+          <label for="new-req-notes" class="block text-xs font-medium text-slate-700 mb-1">Notes / Owner</label>
+          <input id="new-req-notes" type="text" placeholder="e.g., Confirm with Krishna" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btn-cancel-req-modal" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-3.5 py-2 rounded-lg text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">Add Row</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: How to Host -->
+  <div id="modal-host" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="globe" class="w-5 h-5 text-indigo-600"></i>
+          <h3 class="text-base font-semibold text-slate-900">Host &amp; Local Serve Guide</h3>
+        </div>
+        <button id="btn-close-host-modal" type="button" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+        <strong>Single-Source-of-Truth Note:</strong> Browser <code class="code-pill">localStorage</code> saves edits locally per viewer. Keep one coordinator responsible for updating <code class="code-pill">index.html</code> (or share snapshots via <strong>Export / Import JSON</strong>).
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="font-semibold text-slate-900">1. Localhost / Office LAN (Zero credits, zero cloud limits)</p>
+          <p class="text-slate-600 mt-0.5">Place <code class="code-pill">index.html</code> in its own <code class="code-pill">dashboard/</code> folder (away from SQL dumps) and run <code class="code-pill">python -m http.server 8000</code>, or click <strong>Go Live</strong> in VS Code.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="font-semibold text-slate-900">2. Cloudflare Pages (Unlimited free static + private email access)</p>
+          <p class="text-slate-600 mt-0.5">Free static hosting without build credit limits; pair with Cloudflare Zero Trust to restrict access to team emails.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="font-semibold text-slate-900">3. GitHub Pages / Vercel</p>
+          <p class="text-slate-600 mt-0.5">GitHub Pages (public repos) or Vercel Hobby (private repos) auto-publish on every commit.</p>
+        </div>
+      </div>
+      <div class="flex justify-end pt-1">
+        <button id="btn-done-host-modal" type="button" class="px-4 py-2 rounded-lg text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg">
+    <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">Saved</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'nellara_incentive_roadmap_v3_20261209';
+
+    const DEFAULT_STATE = {
+      lastUpdated: 'Last updated: 9 Dec 2026',
+      workstreams: [
+        { id: 'ws-1', name: 'Tenant foundation', status: 'Complete', nextAction: 'No action' },
+        { id: 'ws-2', name: 'Data groups and master data', status: 'Complete', nextAction: 'No action' },
+        { id: 'ws-3', name: 'Permissions and Admin role mapping', status: 'Complete', nextAction: 'No action' },
+        { id: 'ws-4', name: 'Customer bulk import', status: 'Exception open', nextAction: 'Resolve customer 200014' },
+        { id: 'ws-5', name: 'Product bulk import', status: 'Validated', nextAction: 'No action' },
+        { id: 'ws-6', name: 'Product UOM / sales-org validation', status: 'Validated', nextAction: 'Four samples match SAP' },
+        { id: 'ws-7', name: 'Incremental synchronization', status: 'On hold', nextAction: 'Nikhil checking with Aishwarya' },
+        { id: 'ws-8', name: 'Incentive database objects', status: 'Existence verified', nextAction: 'Review after scope confirmation' },
+        { id: 'ws-9', name: 'Incentive business requirements', status: 'Awaiting response', nextAction: 'Krishna confirmation' },
+        { id: 'ws-10', name: 'Incentive tenant configuration', status: 'Pending', nextAction: 'Depends on requirements' },
+        { id: 'ws-11', name: 'Backend/API integration', status: 'Confirmation pending', nextAction: 'Nikhil update' },
+        { id: 'ws-12', name: 'Functional testing', status: 'Pending', nextAction: 'Plan after implementation' },
+        { id: 'ws-13', name: 'Final validation and sign-off', status: 'Pending', nextAction: 'Before delivery' }
+      ],
+      phases: [
+        {
+          id: 'phase-1',
+          number: 1,
+          title: 'Tenant foundation',
+          status: 'Completed',
+          summary: 'Complete — Nellara tenant created and verified',
+          owner: 'Confirmed by Mujeeb',
+          tasks: [
+            { id: 'p1-1', text: 'Nellara tenant created and verified.', done: true },
+            { id: 'p1-2', text: '52 data groups configured.', done: true },
+            { id: 'p1-3', text: '71 generic master-data records plus existing COMPANY record verified.', done: true },
+            { id: 'p1-4', text: '14 permissions mapped to the existing Admin role.', done: true },
+            { id: 'p1-5', text: 'master_data_hierarchy intentionally left empty.', done: true }
+          ]
+        },
+        {
+          id: 'phase-2',
+          number: 2,
+          title: 'Customer and product master data',
+          status: 'Validation Pending',
+          summary: 'Product validation PASS · Customer validation PARTIAL PASS',
+          owner: 'Open: Nikhil (Customer 200014 & Schedulers)',
+          tasks: [
+            { id: 'p2-1', text: 'Product validation PASS: SAP FERT 39, HAWA 0; Nellara products 39.', done: true },
+            { id: 'p2-2', text: 'Four sample products checked against SAP; UOM and sales-organization details matched.', done: true },
+            { id: 'p2-3', text: '8 customers imported with 14 sales-area records (all 8 customers have sales-area records).', done: true },
+            { id: 'p2-4', text: 'No duplicate codes or orphan child records; customer_contact empty as expected.', done: true },
+            { id: 'p2-5', text: 'Resolve Customer 200014 exception (Nikhil / SAP awaiting clarification).', done: false },
+            { id: 'p2-6', text: 'Confirm incremental synchronization / scheduler usage (On hold — Nikhil checking with Aishwarya).', done: false }
+          ]
+        },
+        {
+          id: 'phase-3',
+          number: 3,
+          title: 'Incentive requirements and Arrikar analysis',
+          status: 'Partially Completed',
+          summary: 'Existence verified (34 objects); business requirements awaiting Krishna',
+          owner: 'Critical gate: Krishna / Business Team',
+          tasks: [
+            { id: 'p3-1', text: 'Identified 13 incentive-related tables, 5 views and 7 materialized views in Arrikar.', done: true },
+            { id: 'p3-2', text: 'Identified 9 incentive-related functions and extracted columns / FK relationships.', done: true },
+            { id: 'p3-3', text: 'Identified dependencies for the four incentive reporting MVs.', done: true },
+            { id: 'p3-4', text: 'Confirmed corresponding tables, views, MVs and functions already exist in Nellara.', done: true },
+            { id: 'p3-5', text: 'Confirmed all four Nellara incentive MVs are unpopulated and 7 core config tables have 0 tenant rows.', done: true },
+            { id: 'p3-6', text: 'Preliminary tenant-isolation concerns flagged in some MV definitions.', done: true },
+            { id: 'p3-7', text: 'Obtain Krishna\'s business requirements confirmation.', done: false },
+            { id: 'p3-8', text: 'Finalize incentive object dependency list and complete tenant-isolation review.', done: false }
+          ]
+        },
+        {
+          id: 'phase-4',
+          number: 4,
+          title: 'Incentive database replication',
+          status: 'Not Started',
+          summary: 'Pending — depends on Krishna\'s requirements confirmation',
+          owner: 'Next: Mapping, dependency list & tenant-safe scripts',
+          tasks: [
+            { id: 'p4-1', text: 'Approve required incentive tables and configuration scope.', done: false },
+            { id: 'p4-2', text: 'Complete requirements-to-object mapping and schema comparison.', done: false },
+            { id: 'p4-3', text: 'Prepare tenant-safe, repeatable replication scripts.', done: false },
+            { id: 'p4-4', text: 'Copy approved incentive configuration with Nellara tenant IDs (0 copied so far).', done: false },
+            { id: 'p4-5', text: 'Execute scripts and refresh materialized views.', done: false }
+          ]
+        },
+        {
+          id: 'phase-5',
+          number: 5,
+          title: 'Backend and application configuration',
+          status: 'Pending',
+          summary: 'Confirmation pending — Nikhil update & scheduler check with Aishwarya',
+          owner: 'Nikhil / Aishwarya\'s team',
+          tasks: [
+            { id: 'p5-1', text: 'Confirm backend/API implementation readiness (Nikhil update).', done: false },
+            { id: 'p5-2', text: 'Confirm whether Arrikar used schedulers and whether Nellara needs them.', done: false },
+            { id: 'p5-3', text: 'Validate API tenant filtering, functions and role/permission enforcement.', done: false },
+            { id: 'p5-4', text: 'Validate incentive creation, calculation and approval workflows.', done: false }
+          ]
+        },
+        {
+          id: 'phase-6',
+          number: 6,
+          title: 'Testing and final sign-off',
+          status: 'Not Started',
+          summary: 'Pending — plan after implementation; target 14 December 2026',
+          owner: 'Project team & Stakeholders',
+          tasks: [
+            { id: 'p6-1', text: 'Execute functional testing and capture test evidence.', done: false },
+            { id: 'p6-2', text: 'Complete Arrikar-versus-Nellara result comparison.', done: false },
+            { id: 'p6-3', text: 'Validate reporting and materialized view outputs.', done: false },
+            { id: 'p6-4', text: 'Obtain final tenant-isolation sign-off.', done: false },
+            { id: 'p6-5', text: 'Complete final validation and stakeholder sign-off before delivery.', done: false }
+          ]
+        }
+      ],
+      requirements: [
+        { id: 'req-1', name: 'Sales-based incentive', arrikar: 'Tables, functions, MV, views', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
+        { id: 'req-2', name: 'Order-based incentive', arrikar: 'Tables, functions, MV, views', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
+        { id: 'req-3', name: 'Delivery-based incentive', arrikar: 'Tables, functions, MV, views', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
+        { id: 'req-4', name: 'Target-based incentive', arrikar: 'Tables, functions, MV, views', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
+        { id: 'req-5', name: 'Free goods', arrikar: 'Related tables and logic', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
+        { id: 'req-6', name: 'Approval workflow', arrikar: 'Approval tables and functions', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
+        { id: 'req-7', name: 'Credit-note generation', arrikar: 'Related tables and functions', decision: 'Pending', notes: 'Awaiting Krishna confirmation' },
+        { id: 'req-8', name: 'Reporting', arrikar: 'MVs and views', decision: 'Pending', notes: 'Awaiting Krishna confirmation' }
+      ],
+      inventory: [
+        // 13 Incentive-related tables
+        { id: 'inv-t1', name: 'incentive', type: 'core', typeLabel: 'Table (Core Config)', purpose: 'Main incentive definition', nellaraExists: true, readiness: '0 Nellara rows', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-t2', name: 'incentive_rules', type: 'core', typeLabel: 'Table (Core Config)', purpose: 'Incentive rules', nellaraExists: true, readiness: '0 Nellara rows', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-t3', name: 'incentive_slabs', type: 'core', typeLabel: 'Table (Core Config)', purpose: 'Slab-based calculations', nellaraExists: true, readiness: '0 Nellara rows', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-t4', name: 'incentive_assignment_list', type: 'core', typeLabel: 'Table (Core Config)', purpose: 'Incentive assignments', nellaraExists: true, readiness: '0 Nellara rows', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-t5', name: 'incentive_role', type: 'core', typeLabel: 'Table (Core Config)', purpose: 'Role-related configuration', nellaraExists: true, readiness: '0 Nellara rows', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-t6', name: 'incentive_freegoods', type: 'core', typeLabel: 'Table (Core Config)', purpose: 'Free-goods configuration', nellaraExists: true, readiness: '0 Nellara rows', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-t7', name: 'incentive_approval', type: 'core', typeLabel: 'Table (Core Config)', purpose: 'Approval configuration', nellaraExists: true, readiness: '0 Nellara rows', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-t8', name: 'incentive_base_period', type: 'core', typeLabel: 'Table', purpose: 'Base-period configuration', nellaraExists: true, readiness: 'Not configured', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-t9', name: 'incentive_credit_note_gen', type: 'core', typeLabel: 'Table', purpose: 'Credit-note generation', nellaraExists: true, readiness: 'Not configured', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-t10', name: 'Discovered incentive table #10', type: 'core', typeLabel: 'Table (Discovered)', purpose: 'Additional incentive-related table verified in Arrikar & Nellara', nellaraExists: true, readiness: 'Scope pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-t11', name: 'Discovered incentive table #11', type: 'core', typeLabel: 'Table (Discovered)', purpose: 'Additional incentive-related table verified in Arrikar & Nellara', nellaraExists: true, readiness: 'Scope pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-t12', name: 'Discovered incentive table #12', type: 'core', typeLabel: 'Table (Discovered)', purpose: 'Additional incentive-related table verified in Arrikar & Nellara', nellaraExists: true, readiness: 'Scope pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-t13', name: 'Discovered incentive table #13', type: 'core', typeLabel: 'Table (Discovered)', purpose: 'Additional incentive-related table verified in Arrikar & Nellara', nellaraExists: true, readiness: 'Scope pending', readinessTone: 'amber', classification: 'Pending' },
+        // 7 Materialized Views
+        { id: 'inv-mv1', name: 'mv_report_sales_based', type: 'mv', typeLabel: 'Materialized View', purpose: 'Sales-based incentive reporting (dependencies mapped)', nellaraExists: true, readiness: 'Unpopulated · Isolation check', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-mv2', name: 'mv_report_order_based', type: 'mv', typeLabel: 'Materialized View', purpose: 'Order-based incentive reporting (dependencies mapped)', nellaraExists: true, readiness: 'Unpopulated · Isolation check', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-mv3', name: 'mv_report_deliver_based', type: 'mv', typeLabel: 'Materialized View', purpose: 'Delivery-based incentive reporting (dependencies mapped)', nellaraExists: true, readiness: 'Unpopulated · Isolation check', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-mv4', name: 'mv_report_target_based', type: 'mv', typeLabel: 'Materialized View', purpose: 'Target-based incentive reporting (dependencies mapped)', nellaraExists: true, readiness: 'Unpopulated · Isolation check', readinessTone: 'rose', classification: 'Pending' },
+        { id: 'inv-mv5', name: 'Discovered incentive MV #5', type: 'mv', typeLabel: 'Materialized View', purpose: 'Additional incentive-related MV identified in discovery', nellaraExists: true, readiness: 'Isolation review pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-mv6', name: 'Discovered incentive MV #6', type: 'mv', typeLabel: 'Materialized View', purpose: 'Additional incentive-related MV identified in discovery', nellaraExists: true, readiness: 'Isolation review pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-mv7', name: 'Discovered incentive MV #7', type: 'mv', typeLabel: 'Materialized View', purpose: 'Additional incentive-related MV identified in discovery', nellaraExists: true, readiness: 'Isolation review pending', readinessTone: 'amber', classification: 'Pending' },
+        // 5 Views
+        { id: 'inv-v1', name: 'vw_incentive_report_* (Sales)', type: 'view', typeLabel: 'View', purpose: 'Incentive report view over sales-based MV', nellaraExists: true, readiness: 'Validation pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-v2', name: 'vw_incentive_report_* (Order)', type: 'view', typeLabel: 'View', purpose: 'Incentive report view over order-based MV', nellaraExists: true, readiness: 'Validation pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-v3', name: 'vw_incentive_report_* (Delivery)', type: 'view', typeLabel: 'View', purpose: 'Incentive report view over delivery-based MV', nellaraExists: true, readiness: 'Validation pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-v4', name: 'vw_incentive_report_* (Target)', type: 'view', typeLabel: 'View', purpose: 'Incentive report view over target-based MV', nellaraExists: true, readiness: 'Validation pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-v5', name: 'Supporting transaction-detail view', type: 'view', typeLabel: 'View', purpose: 'Supporting transaction-detail view verified in Arrikar & Nellara', nellaraExists: true, readiness: 'Validation pending', readinessTone: 'amber', classification: 'Pending' },
+        // 9 Incentive-related Functions
+        { id: 'inv-fn1', name: 'Incentive function #1', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn2', name: 'Incentive function #2', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn3', name: 'Incentive function #3', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn4', name: 'Incentive function #4', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn5', name: 'Incentive function #5', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn6', name: 'Incentive function #6', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn7', name: 'Incentive function #7', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn8', name: 'Incentive function #8', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' },
+        { id: 'inv-fn9', name: 'Incentive function #9', type: 'fn', typeLabel: 'Function', purpose: 'Incentive calculation / workflow logic (Arrikar & Nellara)', nellaraExists: true, readiness: 'Isolation & API check pending', readinessTone: 'amber', classification: 'Pending' }
+      ],
+      priorities: [
+        { rank: 1, action: 'Obtain Krishna\'s business requirements confirmation', owner: 'User / Krishna', done: false },
+        { rank: 2, action: 'Confirm whether Arrikar used schedulers and whether Nellara needs them', owner: 'Nikhil / Aishwarya', done: false },
+        { rank: 3, action: 'Obtain SAP clarification for customer 200014', owner: 'Nikhil', done: false },
+        { rank: 4, action: 'Confirm backend/API implementation readiness', owner: 'Nikhil', done: false },
+        { rank: 5, action: 'Finalize incentive object dependency list', owner: 'User', done: false },
+        { rank: 6, action: 'Execute functional testing and capture evidence', owner: 'Project team', done: false }
+      ],
+      sequence: [
+        { step: 1, title: 'Requirements analysis', desc: 'Understand exactly which incentive scenarios Nellara needs.', done: false },
+        { step: 2, title: 'Arrikar inventory', desc: 'Extract tables, columns, constraints, indexes, functions, views and MVs.', done: true },
+        { step: 3, title: 'Schema comparison', desc: 'Identify missing objects or differences between Arrikar and Nellara.', done: false },
+        { step: 4, title: 'Dependency mapping', desc: 'Identify which tables and functions depend on other objects.', done: false },
+        { step: 5, title: 'Configuration preparation', desc: 'Identify required master data, roles and permissions.', done: false },
+        { step: 6, title: 'Replication scripts', desc: 'Prepare tenant-safe, repeatable SQL scripts.', done: false },
+        { step: 7, title: 'Controlled execution', desc: 'Execute in dependency order, with verification after each stage.', done: false },
+        { step: 8, title: 'Functional testing', desc: 'Test the complete incentive lifecycle.', done: false },
+        { step: 9, title: 'Reporting validation', desc: 'Refresh and verify materialized views and reports.', done: false },
+        { step: 10, title: 'Final documentation', desc: 'Provide the ERD, workflow, configuration inventory and test results.', done: false }
+      ]
+    };
+
+    const WORKSTREAM_STATUSES = ['Complete', 'Validated', 'Existence verified', 'Exception open', 'On hold', 'Awaiting response', 'Confirmation pending', 'Pending'];
+    const STATUS_OPTIONS = ['Completed', 'Validation Pending', 'Partially Completed', 'In Progress', 'Pending', 'Not Started'];
+    const CLASSIFICATIONS = ['Pending', 'Required', 'Reusable', 'Customer-specific', 'Not required', 'Backend dependency'];
+
+    let state = loadState();
+    let activeTab = 'roadmap';
+    let phaseFilter = 'all';
+    let invFilter = 'all';
+    let invSearch = '';
+    let isLocked = false;
+    let progressChart = null;
+    let toastTimer = null;
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.phases) && Array.isArray(parsed.workstreams) && Array.isArray(parsed.requirements)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        // Fallback to default in restricted storage
+      }
+      return cloneDefault();
+    }
+
+    function saveState() {
+      const now = new Date();
+      state.lastUpdated = 'Updated 9 Dec 2026 · ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota / sandbox restrictions
+      }
+      document.getElementById('last-updated-label').textContent = state.lastUpdated;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function getStatusBadgeClasses(status) {
+      switch (status) {
+        case 'Completed':
+        case 'Complete':
+        case 'Validated':
+          return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        case 'Existence verified':
+        case 'Partially Completed':
+          return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+        case 'Validation Pending':
+        case 'On hold':
+        case 'Confirmation pending':
+          return 'bg-amber-50 text-amber-800 border-amber-200';
+        case 'Exception open':
+        case 'Awaiting response':
+          return 'bg-rose-50 text-rose-700 border-rose-200';
+        case 'In Progress':
+          return 'bg-sky-50 text-sky-700 border-sky-200';
+        case 'Pending':
+          return 'bg-orange-50 text-orange-700 border-orange-200';
+        default:
+          return 'bg-slate-100 text-slate-600 border-slate-200';
+      }
+    }
+
+    function getClassBadgeClasses(cls) {
+      switch (cls) {
+        case 'Required': return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        case 'Reusable': return 'bg-sky-50 text-sky-700 border-sky-200';
+        case 'Customer-specific': return 'bg-violet-50 text-violet-700 border-violet-200';
+        case 'Not required': return 'bg-slate-100 text-slate-600 border-slate-300';
+        case 'Backend dependency': return 'bg-rose-50 text-rose-700 border-rose-200';
+        default: return 'bg-amber-50 text-amber-800 border-amber-200';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatTaskText(text) {
+      const escaped = escapeHtml(text);
+      return escaped.replace(/\b(data_group|master_data_hierarchy|master_data|role_permission|customer_contact|is_active|COMPANY|200014)\b/g, '<code class="code-pill bg-slate-100 text-slate-800 px-1 py-0.5 rounded">$1</code>');
+    }
+
+    function renderKPIsAndChart() {
+      let totalTasks = 0;
+      let doneTasks = 0;
+      const phasePcts = [];
+      const phaseLabels = [];
+      const phaseColors = [];
+
+      state.phases.forEach(p => {
+        const pTotal = p.tasks.length;
+        const pDone = p.tasks.filter(t => t.done).length;
+        totalTasks += pTotal;
+        doneTasks += pDone;
+        const pct = pTotal > 0 ? Math.round((pDone / pTotal) * 100) : 0;
+        phaseLabels.push('P' + p.number);
+        phasePcts.push(pct);
+        if (pct === 100) phaseColors.push('#10b981');
+        else if (p.status === 'Partially Completed') phaseColors.push('#4f46e5');
+        else if (pct > 0) phaseColors.push('#f59e0b');
+        else phaseColors.push('#cbd5e1');
+      });
+
+      const overallPct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      const wsDone = state.workstreams.filter(w => w.status === 'Complete' || w.status === 'Validated').length;
+      const reqsDecided = state.requirements.filter(r => r.decision !== 'Pending').length;
+      const objsReviewed = state.inventory.filter(i => i.classification !== 'Pending').length;
+
+      document.getElementById('kpi-overall-pct').textContent = overallPct + '%';
+      document.getElementById('kpi-tasks-count').textContent = `${doneTasks} / ${totalTasks} tasks`;
+      document.getElementById('kpi-phases-done').textContent = `${wsDone} / ${state.workstreams.length}`;
+      document.getElementById('kpi-current-phase').textContent = 'Complete / Validated';
+      document.getElementById('kpi-reqs-decided').textContent = `${reqsDecided} / ${state.requirements.length}`;
+      document.getElementById('kpi-objects-reviewed').textContent = `${objsReviewed} / ${state.inventory.length}`;
+      document.getElementById('chart-badge').textContent = `${overallPct}% overall`;
+      document.getElementById('workstream-summary-pill').textContent = `${wsDone} / ${state.workstreams.length} Complete or Validated`;
+      document.getElementById('last-updated-label').textContent = state.lastUpdated;
+
+      const ctx = document.getElementById('phaseProgressChart').getContext('2d');
+      if (progressChart) {
+        progressChart.data.labels = phaseLabels;
+        progressChart.data.datasets[0].data = phasePcts;
+        progressChart.data.datasets[0].backgroundColor = phaseColors;
+        progressChart.update();
+      } else {
+        progressChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: phaseLabels,
+            datasets: [{
+              label: 'Completion %',
+              data: phasePcts,
+              backgroundColor: phaseColors,
+              borderRadius: 6,
+              maxBarThickness: 36
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: {
+                  stepSize: 25,
+                  callback: v => v + '%',
+                  font: { size: 11 }
+                },
+                grid: { color: '#f1f5f9' }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 11, weight: '600' } }
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: items => {
+                    const idx = items[0].dataIndex;
+                    const ph = state.phases[idx];
+                    return `Phase ${ph.number} — ${ph.title}`;
+                  },
+                  label: item => {
+                    const ph = state.phases[item.dataIndex];
+                    return `${item.raw}% (${ph.status})`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function renderWorkstreams() {
+      const tbody = document.getElementById('workstreams-table-body');
+      tbody.innerHTML = state.workstreams.map(ws => {
+        const opts = WORKSTREAM_STATUSES.map(st => `<option value="${st}" ${ws.status === st ? 'selected' : ''}>${st}</option>`).join('');
+        return `
+          <tr class="hover:bg-slate-50/70 transition">
+            <td class="px-4 py-2.5 font-medium text-slate-900 whitespace-nowrap">${escapeHtml(ws.name)}</td>
+            <td class="px-4 py-2.5 whitespace-nowrap">
+              <select data-ws-status="${ws.id}" ${isLocked ? 'disabled' : ''} aria-label="Status for ${escapeHtml(ws.name)}" class="text-xs font-medium px-2.5 py-1 rounded-full border ${isLocked ? 'opacity-80 cursor-not-allowed' : 'cursor-pointer'} focus:outline-none focus:ring-2 focus:ring-indigo-500 ${getStatusBadgeClasses(ws.status)}">
+                ${opts}
+              </select>
+            </td>
+            <td class="px-4 py-2.5 text-xs text-slate-600">${formatTaskText(ws.nextAction)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderPhases() {
+      const container = document.getElementById('phases-container');
+      const filtered = state.phases.filter(p => {
+        if (phaseFilter === 'all') return true;
+        if (phaseFilter === 'Active') return ['Validation Pending', 'Partially Completed', 'In Progress'].includes(p.status);
+        if (phaseFilter === 'Upcoming') return ['Not Started', 'Pending'].includes(p.status);
+        return p.status === phaseFilter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">No phases match this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const doneCount = p.tasks.filter(t => t.done).length;
+        const pct = p.tasks.length > 0 ? Math.round((doneCount / p.tasks.length) * 100) : 0;
+        const barColor = pct === 100 ? 'bg-emerald-500' : p.status === 'Partially Completed' ? 'bg-indigo-500' : pct > 0 ? 'bg-amber-500' : 'bg-slate-300';
+        const statusOpts = STATUS_OPTIONS.map(opt => `<option value="${opt}" ${p.status === opt ? 'selected' : ''}>${opt}</option>`).join('');
+
+        return `
+          <article class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3 hover:border-indigo-200 transition">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold shrink-0">${p.number}</span>
+                  <h3 class="text-sm font-semibold text-slate-900">${escapeHtml(p.title)}</h3>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">${escapeHtml(p.summary || '')}</p>
+                <p class="text-[11px] font-medium text-slate-500 mt-0.5">${escapeHtml(p.owner)}</p>
+              </div>
+              <select data-phase-status="${p.id}" ${isLocked ? 'disabled' : ''} aria-label="Status for Phase ${p.number}" class="text-xs font-medium px-2.5 py-1 rounded-full border shrink-0 ${isLocked ? 'opacity-80 cursor-not-allowed' : 'cursor-pointer'} focus:outline-none focus:ring-2 focus:ring-indigo-500 ${getStatusBadgeClasses(p.status)}">
+                ${statusOpts}
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="text-slate-500">${doneCount} of ${p.tasks.length} items</span>
+                <span class="font-semibold text-slate-700">${pct}%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            <ul class="space-y-2 pt-1">
+              ${p.tasks.map(t => `
+                <li>
+                  <label class="flex items-start gap-2.5 ${isLocked ? 'cursor-default' : 'cursor-pointer'} group">
+                    <input type="checkbox" data-phase-id="${p.id}" data-task-id="${t.id}" ${t.done ? 'checked' : ''} ${isLocked ? 'disabled' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 ${isLocked ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'} shrink-0" />
+                    <span class="text-xs leading-relaxed ${t.done ? 'text-slate-500' : 'text-slate-800 group-hover:text-slate-950'}">${formatTaskText(t.text)}</span>
+                  </label>
+                </li>
+              `).join('')}
+            </ul>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderMapping() {
+      const counts = {};
+      CLASSIFICATIONS.forEach(c => counts[c] = 0);
+      state.requirements.forEach(r => {
+        if (counts[r.decision] !== undefined) counts[r.decision]++;
+      });
+
+      document.getElementById('classification-summary').innerHTML = CLASSIFICATIONS.map(c => `
+        <div class="rounded-lg border px-3 py-2 flex items-center justify-between ${getClassBadgeClasses(c)}">
+          <span class="text-xs font-medium truncate">${c}</span>
+          <span class="text-sm font-bold ml-2">${counts[c]}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('mapping-table-body').innerHTML = state.requirements.map(r => {
+        const opts = CLASSIFICATIONS.map(c => `<option value="${c}" ${r.decision === c ? 'selected' : ''}>${c}</option>`).join('');
+        return `
+          <tr class="hover:bg-slate-50/70 transition">
+            <td class="px-4 py-3 font-medium text-slate-900 whitespace-nowrap">${escapeHtml(r.name)}</td>
+            <td class="px-4 py-3 text-xs text-slate-600">${escapeHtml(r.arrikar)}</td>
+            <td class="px-4 py-3">
+              <select data-req-decision="${r.id}" ${isLocked ? 'disabled' : ''} aria-label="Decision for ${escapeHtml(r.name)}" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border ${isLocked ? 'opacity-80 cursor-not-allowed' : 'cursor-pointer'} focus:outline-none focus:ring-2 focus:ring-indigo-500 ${getClassBadgeClasses(r.decision)}">
+                ${opts}
+              </select>
+            </td>
+            <td class="px-4 py-3">
+              <input type="text" data-req-notes="${r.id}" value="${escapeHtml(r.notes)}" ${isLocked ? 'disabled' : ''} aria-label="Notes for ${escapeHtml(r.name)}" class="w-full min-w-[160px] text-xs px-2.5 py-1.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 ${isLocked ? 'bg-slate-50 text-slate-500' : 'bg-white'}" />
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderInventory() {
+      const grid = document.getElementById('inventory-grid');
+      const q = invSearch.trim().toLowerCase();
+      const filtered = state.inventory.filter(item => {
+        const matchesType = invFilter === 'all' || item.type === invFilter;
+        const matchesQuery = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.purpose.toLowerCase().includes(q) ||
+          item.classification.toLowerCase().includes(q) ||
+          (item.readiness && item.readiness.toLowerCase().includes(q));
+        return matchesType && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">No objects match your search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const opts = CLASSIFICATIONS.map(c => `<option value="${c}" ${item.classification === c ? 'selected' : ''}>${c}</option>`).join('');
+        const typeColor = item.type === 'core' ? 'bg-indigo-50 text-indigo-700'
+          : item.type === 'mv' ? 'bg-teal-50 text-teal-700'
+          : item.type === 'view' ? 'bg-purple-50 text-purple-700'
+          : 'bg-sky-50 text-sky-700';
+        const readinessColor = item.readinessTone === 'rose'
+          ? 'bg-rose-50 text-rose-700 border-rose-200'
+          : 'bg-amber-50 text-amber-800 border-amber-200';
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-indigo-200 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${typeColor}">${escapeHtml(item.typeLabel)}</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">Nellara: Exists</span>
+              </div>
+              <p class="code-pill font-semibold text-slate-900 break-all">${escapeHtml(item.name)}</p>
+              <p class="text-xs text-slate-500 mt-1">${escapeHtml(item.purpose)}</p>
+              <div class="mt-2">
+                <span class="inline-flex items-center text-[11px] font-medium px-2 py-0.5 rounded-md border ${readinessColor}">Readiness: ${escapeHtml(item.readiness || 'Pending')}</span>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400">Scope Decision</span>
+              <select data-inv-class="${item.id}" ${isLocked ? 'disabled' : ''} aria-label="Classification for ${escapeHtml(item.name)}" class="text-xs font-medium px-2 py-1 rounded-lg border ${isLocked ? 'opacity-80 cursor-not-allowed' : 'cursor-pointer'} focus:outline-none focus:ring-2 focus:ring-indigo-500 ${getClassBadgeClasses(item.classification)}">
+                ${opts}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPrioritiesAndSequence() {
+      const pDone = state.priorities.filter(p => p.done).length;
+      document.getElementById('priority-progress-pill').textContent = `${pDone} / ${state.priorities.length} done`;
+      document.getElementById('priority-list').innerHTML = state.priorities.map(p => `
+        <label class="flex items-start gap-3 p-3 rounded-xl border ${p.done ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white border-indigo-200/80 hover:border-indigo-300'} ${isLocked ? 'cursor-default' : 'cursor-pointer'} transition">
+          <input type="checkbox" data-priority-rank="${p.rank}" ${p.done ? 'checked' : ''} ${isLocked ? 'disabled' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 ${isLocked ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'} shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold ${p.done ? 'text-emerald-700' : 'text-indigo-700'}">Priority ${p.rank}</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(p.owner)}</span>
+            </div>
+            <p class="text-xs font-medium ${p.done ? 'line-through text-slate-400' : 'text-slate-900'} mt-1">${escapeHtml(p.action)}</p>
+          </div>
+        </label>
+      `).join('');
+
+      const doneCount = state.sequence.filter(s => s.done).length;
+      document.getElementById('sequence-progress-pill').textContent = `${doneCount} / ${state.sequence.length} completed`;
+      document.getElementById('sequence-list').innerHTML = state.sequence.map(s => `
+        <label class="flex items-start gap-3 p-3 rounded-xl border ${s.done ? 'bg-emerald-50/50 border-emerald-200' : 'bg-white border-slate-200 hover:border-indigo-200'} ${isLocked ? 'cursor-default' : 'cursor-pointer'} transition">
+          <input type="checkbox" data-seq-step="${s.step}" ${s.done ? 'checked' : ''} ${isLocked ? 'disabled' : ''} class="mt-1 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 ${isLocked ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'} shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold ${s.done ? 'text-emerald-700' : 'text-indigo-600'}">Step ${s.step}</span>
+              <span class="text-sm font-semibold ${s.done ? 'line-through text-slate-500' : 'text-slate-900'}">${escapeHtml(s.title)}</span>
+            </div>
+            <p class="text-xs ${s.done ? 'text-slate-400' : 'text-slate-600'} mt-0.5">${escapeHtml(s.desc)}</p>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function renderLockButton() {
+      const btn = document.getElementById('btn-toggle-lock');
+      const label = document.getElementById('lock-label');
+      const icon = btn.querySelector('i');
+      if (isLocked) {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-amber-800 bg-amber-50 border border-amber-300 hover:bg-amber-100 transition cursor-pointer';
+        label.textContent = 'View Only';
+        if (icon) icon.setAttribute('data-lucide', 'lock');
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition cursor-pointer';
+        label.textContent = 'Edit Mode';
+        if (icon) icon.setAttribute('data-lucide', 'unlock');
+      }
+      document.getElementById('btn-add-req').disabled = isLocked;
+      document.getElementById('btn-add-req').classList.toggle('opacity-50', isLocked);
+      document.getElementById('btn-add-req').classList.toggle('cursor-not-allowed', isLocked);
+    }
+
+    function renderAll() {
+      renderLockButton();
+      renderKPIsAndChart();
+      renderWorkstreams();
+      renderPhases();
+      renderMapping();
+      renderInventory();
+      renderPrioritiesAndSequence();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Lock / Edit Mode toggle
+    document.getElementById('btn-toggle-lock').addEventListener('click', () => {
+      isLocked = !isLocked;
+      renderAll();
+      showToast(isLocked ? 'Switched to View-Only mode' : 'Edit Mode enabled');
+    });
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === activeTab ? 'true' : 'false'));
+        ['roadmap', 'mapping', 'inventory', 'sequence'].forEach(t => {
+          document.getElementById('panel-' + t).classList.toggle('hidden', t !== activeTab);
+        });
+      });
+    });
+
+    // Workstream status changes
+    document.getElementById('workstreams-table-body').addEventListener('change', e => {
+      if (isLocked) return;
+      if (e.target.matches('select[data-ws-status]')) {
+        const ws = state.workstreams.find(w => w.id === e.target.dataset.wsStatus);
+        if (!ws) return;
+        ws.status = e.target.value;
+        saveState();
+        renderKPIsAndChart();
+        renderWorkstreams();
+      }
+    });
+
+    // Phase filter buttons
+    document.getElementById('phase-filter-bar').addEventListener('click', e => {
+      const btn = e.target.closest('.phase-filter-btn');
+      if (!btn) return;
+      phaseFilter = btn.dataset.filter;
+      document.querySelectorAll('.phase-filter-btn').forEach(b => {
+        const active = b.dataset.filter === phaseFilter;
+        b.className = 'phase-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer ' + (active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+      });
+      renderPhases();
+    });
+
+    // Phase task toggles & status changes (delegated)
+    document.getElementById('phases-container').addEventListener('change', e => {
+      if (isLocked) return;
+      if (e.target.matches('input[type="checkbox"][data-task-id]')) {
+        const pId = e.target.dataset.phaseId;
+        const tId = e.target.dataset.taskId;
+        const phase = state.phases.find(p => p.id === pId);
+        if (!phase) return;
+        const task = phase.tasks.find(t => t.id === tId);
+        if (!task) return;
+        task.done = e.target.checked;
+        if (phase.tasks.every(t => t.done)) {
+          phase.status = 'Completed';
+        } else if (phase.status === 'Completed') {
+          phase.status = 'In Progress';
+        }
+        saveState();
+        renderKPIsAndChart();
+        renderPhases();
+      } else if (e.target.matches('select[data-phase-status]')) {
+        const pId = e.target.dataset.phaseStatus;
+        const phase = state.phases.find(p => p.id === pId);
+        if (!phase) return;
+        phase.status = e.target.value;
+        saveState();
+        renderKPIsAndChart();
+        renderPhases();
+      }
+    });
+
+    // Mapping table changes (delegated)
+    document.getElementById('mapping-table-body').addEventListener('change', e => {
+      if (isLocked) return;
+      if (e.target.matches('select[data-req-decision]')) {
+        const req = state.requirements.find(r => r.id === e.target.dataset.reqDecision);
+        if (!req) return;
+        req.decision = e.target.value;
+        saveState();
+        renderKPIsAndChart();
+        renderMapping();
+      }
+    });
+    document.getElementById('mapping-table-body').addEventListener('input', e => {
+      if (isLocked) return;
+      if (e.target.matches('input[data-req-notes]')) {
+        const req = state.requirements.find(r => r.id === e.target.dataset.reqNotes);
+        if (!req) return;
+        req.notes = e.target.value;
+        saveState();
+      }
+    });
+
+    // Inventory search, filter & classification
+    document.getElementById('inventory-search').addEventListener('input', e => {
+      invSearch = e.target.value;
+      renderInventory();
+    });
+    document.querySelectorAll('.inv-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        invFilter = btn.dataset.invFilter;
+        document.querySelectorAll('.inv-filter-btn').forEach(b => {
+          const active = b.dataset.invFilter === invFilter;
+          b.className = 'inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer ' + (active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+        });
+        renderInventory();
+      });
+    });
+    document.getElementById('inventory-grid').addEventListener('change', e => {
+      if (isLocked) return;
+      if (e.target.matches('select[data-inv-class]')) {
+        const item = state.inventory.find(i => i.id === e.target.dataset.invClass);
+        if (!item) return;
+        item.classification = e.target.value;
+        saveState();
+        renderKPIsAndChart();
+        renderInventory();
+      }
+    });
+
+    // Priority & 10-step sequence toggles
+    document.getElementById('priority-list').addEventListener('change', e => {
+      if (isLocked) return;
+      if (e.target.matches('input[data-priority-rank]')) {
+        const rank = Number(e.target.dataset.priorityRank);
+        const item = state.priorities.find(p => p.rank === rank);
+        if (!item) return;
+        item.done = e.target.checked;
+        saveState();
+        renderPrioritiesAndSequence();
+      }
+    });
+    document.getElementById('sequence-list').addEventListener('change', e => {
+      if (isLocked) return;
+      if (e.target.matches('input[data-seq-step]')) {
+        const stepNum = Number(e.target.dataset.seqStep);
+        const item = state.sequence.find(s => s.step === stepNum);
+        if (!item) return;
+        item.done = e.target.checked;
+        saveState();
+        renderPrioritiesAndSequence();
+      }
+    });
+
+    // Add Requirement Modal
+    const reqModal = document.getElementById('modal-add-req');
+    function openReqModal() {
+      if (isLocked) return;
+      reqModal.classList.remove('hidden');
+      reqModal.classList.add('flex');
+    }
+    function closeReqModal() {
+      reqModal.classList.add('hidden');
+      reqModal.classList.remove('flex');
+      document.getElementById('form-add-req').reset();
+    }
+    document.getElementById('btn-add-req').addEventListener('click', openReqModal);
+    document.getElementById('btn-close-req-modal').addEventListener('click', closeReqModal);
+    document.getElementById('btn-cancel-req-modal').addEventListener('click', closeReqModal);
+    reqModal.addEventListener('click', e => { if (e.target === reqModal) closeReqModal(); });
+
+    document.getElementById('form-add-req').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('new-req-name').value.trim();
+      const arrikar = document.getElementById('new-req-arrikar').value.trim();
+      const decision = document.getElementById('new-req-decision').value;
+      const notes = document.getElementById('new-req-notes').value.trim();
+      if (!name || !arrikar) return;
+      state.requirements.push({
+        id: 'req-' + Date.now(),
+        name,
+        arrikar,
+        decision,
+        notes
+      });
+      saveState();
+      renderKPIsAndChart();
+      renderMapping();
+      closeReqModal();
+      showToast('Requirement added');
+    });
+
+    // Host Modal
+    const hostModal = document.getElementById('modal-host');
+    function openHostModal() { hostModal.classList.remove('hidden'); hostModal.classList.add('flex'); }
+    function closeHostModal() { hostModal.classList.add('hidden'); hostModal.classList.remove('flex'); }
+    document.getElementById('btn-open-host-modal').addEventListener('click', openHostModal);
+    document.getElementById('btn-close-host-modal').addEventListener('click', closeHostModal);
+    document.getElementById('btn-done-host-modal').addEventListener('click', closeHostModal);
+    hostModal.addEventListener('click', e => { if (e.target === hostModal) closeHostModal(); });
+
+    // Copy Status Summary
+    document.getElementById('btn-copy-summary').addEventListener('click', () => {
+      const wsDone = state.workstreams.filter(w => w.status === 'Complete' || w.status === 'Validated').length;
+      const lines = [
+        `Nellara QA – Project Tracker (Last updated: 9 Dec 2026 | Target: 14 Dec 2026)`,
+        `Delivery Assessment: Not yet confirmed | Workstreams Complete/Validated: ${wsDone}/${state.workstreams.length}`,
+        '',
+        ...state.workstreams.map(w => `- ${w.name}: ${w.status} (${w.nextAction})`),
+        '',
+        'Top Priorities: 1) Krishna business requirements confirmation, 2) Nikhil/Aishwarya scheduler check, 3) Customer 200014 SAP response, 4) Backend/API readiness.'
+      ];
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Status summary copied')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Status summary copied');
+      } catch (e) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Export JSON
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nellara-qa-project-tracker-2026-12-09.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Progress JSON exported');
+    });
+
+    // Import JSON
+    document.getElementById('input-import-json').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.phases) && Array.isArray(parsed.requirements)) {
+            if (!Array.isArray(parsed.workstreams)) parsed.workstreams = cloneDefault().workstreams;
+            if (!Array.isArray(parsed.priorities)) parsed.priorities = cloneDefault().priorities;
+            state = parsed;
+            saveState();
+            renderAll();
+            showToast('Progress JSON imported');
+          } else {
+            showToast('Invalid roadmap JSON file');
+          }
+        } catch (err) {
+          showToast('Could not parse JSON file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Reset baseline
+    document.getElementById('btn-reset-state').addEventListener('click', () => {
+      state = cloneDefault();
+      saveState();
+      renderAll();
+      showToast('Reset to 9 Dec 2026 baseline');
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
